@@ -1,0 +1,87 @@
+[
+  {
+    "CHAVE": "SIGLA_IGREJA",
+    "VALOR": "IADEMO",
+    "DESCRICAO": "Sigla oficial da Igreja apresentada no cabeçalho e comprovativos"
+  },
+  {
+    "CHAVE": "NOME_IGREJA",
+    "VALOR": "IADEMO — Igreja Assembleia de Deus em Moçambique",
+    "DESCRICAO": "Nome oficial da Igreja (editável pela direcção)"
+  },
+  {
+    "CHAVE": "NOME_DEPARTAMENTO",
+    "VALOR": "Departamento de Formação Teológica",
+    "DESCRICAO": "Nome do departamento responsável pelos cursos"
+  },
+  {
+    "CHAVE": "ANO_REFERENCIA",
+    "VALOR": "2026",
+    "DESCRICAO": "Ano utilizado na numeração TEO-AAAA-NNNN"
+  },
+  {
+    "CHAVE": "INSCRICOES_ABERTAS",
+    "VALOR": "SIM",
+    "DESCRICAO": "SIM para aceitar inscrições públicas; NAO para encerrar o formulário"
+  },
+  {
+    "CHAVE": "DATA_INICIO_INSCRICOES",
+    "VALOR": "",
+    "DESCRICAO": "Data opcional de abertura automática (formato YYYY-MM-DD)"
+  },
+  {
+    "CHAVE": "DATA_FIM_INSCRICOES",
+    "VALOR": "",
+    "DESCRICAO": "Data opcional de encerramento automático (formato YYYY-MM-DD)"
+  },
+  {
+    "CHAVE": "MENSAGEM_ENCERRAMENTO",
+    "VALOR": "As inscrições para o presente ciclo de Formação Teológica encontram-se encerradas no momento. Para informações sobre a próxima turma, contacte a Secretaria pelo WhatsApp +258 84 360 8914.",
+    "DESCRICAO": "Texto apresentado quando as inscrições estão encerradas"
+  },
+  {
+    "CHAVE": "WHATSAPP_SECRETARIA",
+    "VALOR": "+258843608914",
+    "DESCRICAO": "Número oficial de WhatsApp da Secretaria (+258)"
+  },
+  {
+    "CHAVE": "EMAIL_INSTITUCIONAL_PUBLICO",
+    "VALOR": "",
+    "DESCRICAO": "Email público institucional opcional (deixar vazio para não exibir nenhum email na página)"
+  },
+  {
+    "CHAVE": "EMAIL_CONFIRMACAO_ACTIVO",
+    "VALOR": "SIM",
+    "DESCRICAO": "SIM envia email automático ao candidato; PAUSADO guarda como pendente até configurar alias institucional"
+  },
+  {
+    "CHAVE": "SEND_AS_ALIAS",
+    "VALOR": "",
+    "DESCRICAO": "Alias institucional verificado no Gmail (ex.: inscricoes@iademo.org ou formacao.iademo@gmail.com) para ocultar totalmente a conta técnica no cabeçalho From"
+  },
+  {
+    "CHAVE": "NOME_REMETENTE_EMAIL",
+    "VALOR": "IADEMO | Formação Teológica",
+    "DESCRICAO": "Nome institucional apresentado como remetente dos emails"
+  },
+  {
+    "CHAVE": "CURSOS_DISPONIVEIS",
+    "VALOR": "Teologia Básica | Introdução Bíblica | Liderança Cristã | Homilética e Pregação | Panorama do Antigo Testamento | Panorama do Novo Testamento",
+    "DESCRICAO": "Lista de cursos disponíveis separados por |"
+  },
+  {
+    "CHAVE": "CLASSES_DISPONIVEIS",
+    "VALOR": "7.ª a 10.ª Classe | 11.ª a 12.ª Classe | Ensino Técnico/Superior | Membro Novo / Catecúmeno | Obreiro / Líder | Outro",
+    "DESCRICAO": "Lista de níveis académicos/eclesiásticos separados por |"
+  },
+  {
+    "CHAVE": "HORARIOS_DISPONIVEIS",
+    "VALOR": "Meio da semana (18h00 às 20h00) | Final de semana (Sábados a partir das 08h00)",
+    "DESCRICAO": "Opções de horário separadas por |"
+  },
+  {
+    "CHAVE": "TEXTO_CONFIRMACAO",
+    "VALOR": "A sua inscrição foi registada com sucesso. Aguarde informações adicionais da secretaria sobre o início das aulas. Apresente este comprovativo na secretaria da Igreja sempre que solicitado.",
+    "DESCRICAO": "Mensagem institucional impressa no rodapé dos comprovativos"
+  }
+]

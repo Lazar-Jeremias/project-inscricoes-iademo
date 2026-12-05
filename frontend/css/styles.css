@@ -1,0 +1,94 @@
+/* Estilos Institucionais IADEMO — Formação Teológica */
+:root {
+  --iademo-navy: #0f2942;
+  --iademo-navy-light: #163a5f;
+  --iademo-gold: #c59b27;
+  --iademo-gold-hover: #a9821c;
+  --iademo-bg: #fbf9f5;
+  --iademo-whatsapp: #15803d;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--iademo-bg);
+  color: #1e293b;
+  overflow-x: hidden;
+}
+
+.font-institutional {
+  font-family: 'Merriweather', Georgia, Cambria, serif;
+}
+
+.hero-gradient {
+  background: radial-gradient(circle at top right, rgba(197, 155, 39, 0.22), transparent 45%),
+              linear-gradient(135deg, #091b2d 0%, #0f2942 55%, #163a5f 100%);
+}
+
+.gold-divider {
+  height: 3px;
+  width: 64px;
+  background: linear-gradient(90deg, #c59b27, #eab308);
+  border-radius: 9999px;
+}
+
+/* Cards seleccionáveis de horário e sexo */
+.selectable-card {
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.selectable-card:hover {
+  border-color: #94a3b8;
+  transform: translateY(-1px);
+}
+
+.selectable-card.is-selected {
+  border-color: var(--iademo-gold) !important;
+  background-color: #fefce8 !important;
+  box-shadow: 0 0 0 2px rgba(197, 155, 39, 0.28);
+}
+
+.selectable-card:focus-visible,
+input:focus-visible,
+select:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--iademo-gold);
+  outline-offset: 2px;
+}
+
+.field-error {
+  border-color: #dc2626 !important;
+  background-color: #fef2f2 !important;
+}
+
+/* Honeypot invisível para bloqueio de bots */
+.hp-trap {
+  position: absolute !important;
+  left: -9999px !important;
+  width: 1px !important;
+  height: 1px !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+@keyframes spinSlow {
+  to { transform: rotate(360deg); }
+}
+
+.spinner {
+  animation: spinSlow 0.8s linear infinite;
+}
+
+@media print {
+  header, nav, footer, #apresentacao, #cursos, #beneficios, #horarios-info, #faq, #contactos, .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
+}

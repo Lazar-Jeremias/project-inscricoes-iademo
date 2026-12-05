@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Painel do Administrador — Formação Teológica IADEMO</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: { 950: '#091b2d', 900: '#0f2942', 800: '#163a5f' },
+            gold: { 600: '#a9821c', 500: '#c59b27', 100: '#fef9c3', 50: '#fefce8' }
+          }
+        }
+      }
+    };
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <link rel="stylesheet" href="../frontend/css/styles.css">
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col">
+
+  <!-- ECRÃ DE AUTENTICAÇÃO DO ADMINISTRADOR -->
+  <div id="adminLoginScreen" class="min-h-screen flex items-center justify-center p-4 hero-gradient">
+    <div class="w-full max-w-md bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="bg-navy-900 px-6 py-6 text-center border-b-4 border-gold-500 space-y-2">
+        <div class="bg-white rounded-xl p-2 w-16 h-16 mx-auto flex items-center justify-center">
+          <img id="loginLogo" src="./assets/logo.png" alt="IADEMO" class="max-h-12 w-auto object-contain">
+        </div>
+        <h1 class="font-institutional text-xl font-bold text-white">Secretaria & Administração</h1>
+        <p class="text-xs text-slate-300">Departamento de Formação Teológica — IADEMO</p>
+      </div>
+
+      <form id="adminLoginForm" class="p-6 sm:p-8 space-y-5">
+        <div id="loginAlert" role="alert" class="hidden rounded-xl bg-red-50 border border-red-200 p-3.5 text-xs font-medium text-red-700"></div>
+
+        <div>
+          <label for="adminPinInput" class="block text-sm font-semibold text-slate-800 mb-1.5">
+            Chave / PIN de Administração
+          </label>
+          <input type="password" id="adminPinInput" required autocomplete="current-password"
+            placeholder="Introduza o PIN da Secretaria"
+            class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white text-slate-900 text-base">
+          <p class="mt-1.5 text-xs text-slate-500">
+            Acesso restrito a pessoal autorizado pela Direcção de Formação Teológica.
+          </p>
+        </div>
+
+        <button id="loginSubmitBtn" type="submit"
+          class="w-full py-3.5 px-5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-bold text-sm shadow transition-colors">
+          Entrar no Painel Administrativo
+        </button>
+
+        <div class="text-center pt-2 border-t border-slate-100">
+          <a id="backToPublicLink" href="/" class="text-xs font-semibold text-slate-600 hover:text-navy-900">
+            ← Voltar à Página Pública de Inscrições
+          </a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- PAINEL PRINCIPAL DO ADMINISTRADOR -->
+  <div id="adminDashboardWrap" class="hidden flex-1 flex flex-col">
+    <!-- Barra Superior -->
+    <header class="bg-navy-900 text-white border-b-4 border-gold-500 shadow">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <img id="dashLogo" src="./assets/logo.png" alt="IADEMO" class="h-11 w-auto bg-white rounded p-0.5">
+          <div>
+            <h1 class="font-bold text-base sm:text-lg leading-tight">Painel de Gestão — Formação Teológica</h1>
+            <p id="adminIdentityBadge" class="text-xs text-gold-400 font-medium">IADEMO • Sessão Autorizada</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2.5">
+          <button id="refreshDataBtn" type="button" class="px-3.5 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold transition-colors">
+            ↻ Actualizar Dados
+          </button>
+          <a id="openPublicPortalBtn" href="/" target="_blank" class="px-3.5 py-2 rounded-lg bg-gold-500 hover:bg-gold-600 text-navy-950 text-xs font-bold transition-colors">
+            Ver Página Pública ↗
+          </a>
+          <button id="logoutBtn" type="button" class="px-3.5 py-2 rounded-lg bg-red-600/80 hover:bg-red-600 text-white text-xs font-semibold transition-colors">
+            Sair
+          </button>
+        </div>
+      </div>
+
+      <!-- Abas -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex gap-1 overflow-x-auto pt-1">
+        <button type="button" data-tab="tab-inscricoes" class="admin-tab-btn px-4 py-2.5 rounded-t-lg bg-slate-100 text-navy-900 font-bold text-xs sm:text-sm">
+          Inscrições & Pautas
+        </button>
+        <button type="button" data-tab="tab-configuracoes" class="admin-tab-btn px-4 py-2.5 rounded-t-lg text-slate-200 hover:bg-white/10 font-semibold text-xs sm:text-sm">
+          Configurações do Ciclo
+        </button>
+        <button type="button" data-tab="tab-logs" class="admin-tab-btn px-4 py-2.5 rounded-t-lg text-slate-200 hover:bg-white/10 font-semibold text-xs sm:text-sm">
+          Logs, Base de Dados & Drive
+        </button>
+      </div>
+    </header>
+
+    <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-1 space-y-6">
+      <!-- Feedback Toast -->
+      <div id="adminToast" role="status" aria-live="polite" class="hidden rounded-xl px-4 py-3 text-sm font-semibold shadow-sm"></div>
+
+      <!-- ABA 1: INSCRIÇÕES & PAUTAS -->
+      <section id="tab-inscricoes" class="space-y-6">
+        <!-- KPIs -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+          <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm">
+            <p class="text-xs font-semibold text-slate-500 uppercase">Total Inscritos</p>
+            <p id="kpiTotal" class="text-2xl font-black text-navy-900 mt-1">0</p>
+          </div>
+          <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm">
+            <p class="text-xs font-semibold text-slate-500 uppercase">Registados Hoje</p>
+            <p id="kpiHoje" class="text-2xl font-black text-blue-700 mt-1">0</p>
+          </div>
+          <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm">
+            <p class="text-xs font-semibold text-slate-500 uppercase">Inscrição Registada</p>
+            <p id="kpiRegistadas" class="text-2xl font-black text-amber-600 mt-1">0</p>
+          </div>
+          <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm">
+            <p class="text-xs font-semibold text-slate-500 uppercase">Em Análise</p>
+            <p id="kpiAnalise" class="text-2xl font-black text-indigo-600 mt-1">0</p>
+          </div>
+          <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm col-span-2 sm:col-span-1">
+            <p class="text-xs font-semibold text-slate-500 uppercase">Admitidos</p>
+            <p id="kpiAdmitidos" class="text-2xl font-black text-emerald-700 mt-1">0</p>
+          </div>
+        </div>
+
+        <!-- Distribuição Rápida por Curso -->
+        <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">Resumo por Curso e Horário</h2>
+          <div id="courseBreakdownBadges" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <!-- Barra de Pesquisa, Filtros e Exportação -->
+        <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm space-y-4">
+          <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-3">
+            <div class="lg:col-span-2">
+              <label for="filterQuery" class="block text-xs font-semibold text-slate-600 mb-1">Pesquisar (ID, Nome, Telefone, Email)</label>
+              <input type="search" id="filterQuery" placeholder="Ex.: TEO-2026-0001 ou nome..."
+                class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm">
+            </div>
+            <div>
+              <label for="filterCurso" class="block text-xs font-semibold text-slate-600 mb-1">Curso</label>
+              <select id="filterCurso" class="w-full px-3 py-2.5 rounded-lg border border-slate-300 text-sm">
+                <option value="">Todos os cursos</option>
+              </select>
+            </div>
+            <div>
+              <label for="filterHorario" class="block text-xs font-semibold text-slate-600 mb-1">Horário</label>
+              <select id="filterHorario" class="w-full px-3 py-2.5 rounded-lg border border-slate-300 text-sm">
+                <option value="">Todos os horários</option>
+              </select>
+            </div>
+            <div>
+              <label for="filterEstado" class="block text-xs font-semibold text-slate-600 mb-1">Estado</label>
+              <select id="filterEstado" class="w-full px-3 py-2.5 rounded-lg border border-slate-300 text-sm">
+                <option value="">Todos os estados</option>
+                <option value="INSCRIÇÃO REGISTADA">INSCRIÇÃO REGISTADA</option>
+                <option value="EM ANÁLISE">EM ANÁLISE</option>
+                <option value="ADMITIDO">ADMITIDO</option>
+                <option value="LISTA DE ESPERA">LISTA DE ESPERA</option>
+                <option value="CANCELADO">CANCELADO</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
+            <p id="filteredCountLabel" class="text-xs font-semibold text-slate-600">A mostrar 0 inscrições</p>
+            <div class="flex items-center gap-2">
+              <button id="clearFiltersBtn" type="button" class="px-3 py-2 rounded-lg border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50">
+                Limpar Filtros
+              </button>
+              <button id="exportCsvBtn" type="button" class="px-4 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow-sm">
+                ⬇ Exportar Pauta CSV (Excel)
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tabela de Inscrições -->
+        <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead class="bg-slate-50 border-b border-slate-200 text-xs uppercase text-slate-600 font-bold">
+                <tr>
+                  <th class="py-3.5 px-4">ID / Data</th>
+                  <th class="py-3.5 px-4">Candidato(a)</th>
+                  <th class="py-3.5 px-4">Curso & Horário</th>
+                  <th class="py-3.5 px-4">Contactos</th>
+                  <th class="py-3.5 px-4">Estado</th>
+                  <th class="py-3.5 px-4 text-right">Acções</th>
+                </tr>
+              </thead>
+              <tbody id="registrationsTableBody" class="divide-y divide-slate-100">
+                <!-- Preenchido via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABA 2: CONFIGURAÇÕES DO CICLO (CONFIGURACOES) -->
+      <section id="tab-configuracoes" class="hidden space-y-6">
+        <form id="settingsForm" class="bg-white rounded-xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6">
+          <div class="border-b border-slate-200 pb-4 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h2 class="font-institutional text-xl font-bold text-navy-900">Configurações Dinâmicas da Plataforma</h2>
+              <p class="text-xs text-slate-500 mt-1">Altere cursos, horários, estado das inscrições e identidade de envio sem tocar no código.</p>
+            </div>
+            <button type="submit" id="saveSettingsBtn" class="px-5 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-bold text-sm shadow">
+              Guardar Configurações
+            </button>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-6">
+            <div>
+              <label for="cfgInscricoesAbertas" class="block text-sm font-semibold text-slate-800 mb-1">Estado das Inscrições Públicas</label>
+              <select id="cfgInscricoesAbertas" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm font-semibold">
+                <option value="SIM">ABERTAS (Aceitar novas inscrições)</option>
+                <option value="NAO">ENCERRADAS (Bloquear formulário público)</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="cfgAnoReferencia" class="block text-sm font-semibold text-slate-800 mb-1">Ano de Referência (ID TEO-AAAA-NNNN)</label>
+              <input type="number" id="cfgAnoReferencia" min="2025" max="2099" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm">
+            </div>
+
+            <div>
+              <label for="cfgDataInicio" class="block text-sm font-semibold text-slate-800 mb-1">Data de Abertura Automática (Opcional)</label>
+              <input type="date" id="cfgDataInicio" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm">
+            </div>
+
+            <div>
+              <label for="cfgDataFim" class="block text-sm font-semibold text-slate-800 mb-1">Data de Encerramento Automático (Opcional)</label>
+              <input type="date" id="cfgDataFim" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm">
+            </div>
+
+            <div>
+              <label for="cfgNomeIgreja" class="block text-sm font-semibold text-slate-800 mb-1">Nome Oficial da Igreja</label>
+              <input type="text" id="cfgNomeIgreja" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm">
+            </div>
+
+            <div>
+              <label for="cfgNomeDepartamento" class="block text-sm font-semibold text-slate-800 mb-1">Nome do Departamento</label>
+              <input type="text" id="cfgNomeDepartamento" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm">
+            </div>
+
+            <div>
+              <label for="cfgWhatsappSecretaria" class="block text-sm font-semibold text-slate-800 mb-1">WhatsApp Oficial da Secretaria (+258)</label>
+              <input type="text" id="cfgWhatsappSecretaria" placeholder="+258843608914" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm">
+            </div>
+
+            <div>
+              <label for="cfgEmailPublico" class="block text-sm font-semibold text-slate-800 mb-1">Email Institucional Público (deixar vazio se não existir)</label>
+              <input type="email" id="cfgEmailPublico" placeholder="Ex.: inscricoes@iademo.org (nunca colocar email pessoal)" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm">
+            </div>
+          </div>
+
+          <!-- Secção Especial: Privacidade do Email de Envio -->
+          <div class="rounded-xl bg-amber-50 border border-amber-200 p-5 space-y-4">
+            <div>
+              <h3 class="font-bold text-sm text-navy-900">Privacidade no Envio de Emails Automáticos (Gmail)</h3>
+              <p class="text-xs text-slate-700 mt-1">
+                A página pública e os PDFs <strong>nunca</strong> mostram o email técnico da conta Google. Para que nem o cabeçalho técnico do cliente de email mostre a conta proprietária, adicione um endereço/alias institucional em <em>Gmail → Definições → Contas → Enviar correio como</em> e seleccione-o abaixo.
+              </p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-4">
+              <div>
+                <label for="cfgEmailActivo" class="block text-xs font-bold text-slate-700 mb-1">Modo de Envio de Email</label>
+                <select id="cfgEmailActivo" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm">
+                  <option value="SIM">ACTIVO (Enviar automaticamente)</option>
+                  <option value="SOMENTE_COM_ALIAS">ENVIAR APENAS SE ALIAS ESTIVER ACTIVO</option>
+                  <option value="PAUSADO">PAUSADO (Guardar para envio posterior)</option>
+                </select>
+              </div>
+              <div>
+                <label for="cfgNomeRemetente" class="block text-xs font-bold text-slate-700 mb-1">Nome Apresentado como Remetente</label>
+                <input type="text" id="cfgNomeRemetente" placeholder="IADEMO | Formação Teológica" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm">
+              </div>
+              <div>
+                <label for="cfgSendAsAlias" class="block text-xs font-bold text-slate-700 mb-1">Alias Verificado no Gmail (Send As)</label>
+                <input type="email" id="cfgSendAsAlias" placeholder="Ex.: formacao.iademo@gmail.com" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm">
+                <p id="detectedAliasesHint" class="text-[11px] text-slate-600 mt-1"></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Listas Configuráveis -->
+          <div class="grid md:grid-cols-3 gap-5">
+            <div>
+              <label for="cfgCursos" class="block text-sm font-semibold text-slate-800 mb-1">Cursos Disponíveis (1 por linha)</label>
+              <textarea id="cfgCursos" rows="7" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm font-mono"></textarea>
+            </div>
+            <div>
+              <label for="cfgClasses" class="block text-sm font-semibold text-slate-800 mb-1">Classes / Níveis (1 por linha)</label>
+              <textarea id="cfgClasses" rows="7" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm font-mono"></textarea>
+            </div>
+            <div>
+              <label for="cfgHorarios" class="block text-sm font-semibold text-slate-800 mb-1">Horários Disponíveis (1 por linha)</label>
+              <textarea id="cfgHorarios" rows="7" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm font-mono"></textarea>
+            </div>
+          </div>
+
+          <div>
+            <label for="cfgMensagemEncerramento" class="block text-sm font-semibold text-slate-800 mb-1">Mensagem de Inscrições Encerradas</label>
+            <textarea id="cfgMensagemEncerramento" rows="2" class="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm"></textarea>
+          </div>
+        </form>
+      </section>
+
+      <!-- ABA 3: LOGS, BASE DE DADOS & GOOGLE DRIVE -->
+      <section id="tab-logs" class="hidden space-y-6">
+        <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-6 space-y-4">
+          <h2 class="font-institutional text-lg font-bold text-navy-900">Recursos Privados Google Workspace (Acesso Exclusivo Admin)</h2>
+          <p class="text-xs sm:text-sm text-slate-600">
+            Estes links são privados e requerem sessão iniciada na conta proprietária autorizada.
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <a id="privateSheetLink" href="#" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold">
+              Abrir Google Sheet (BD_FORMACAO_TEOLOGICA) ↗
+            </a>
+            <a id="privateDriveLink" href="#" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold">
+              Abrir Pasta Privada de PDFs no Google Drive ↗
+            </a>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="px-6 py-4 border-b border-slate-200">
+            <h3 class="font-bold text-navy-900 text-sm">Últimos Registos Técnicos e Auditoria</h3>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead class="bg-slate-50 border-b border-slate-200 uppercase text-slate-500 font-bold">
+                <tr>
+                  <th class="py-3 px-4">Data / Hora</th>
+                  <th class="py-3 px-4">Operação</th>
+                  <th class="py-3 px-4">Alvo / ID</th>
+                  <th class="py-3 px-4">Resultado / Detalhes</th>
+                </tr>
+              </thead>
+              <tbody id="logsTableBody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL DE GESTÃO INDIVIDUAL DO CANDIDATO -->
+  <div id="candidateModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[92vh] overflow-y-auto border border-slate-200">
+      <div class="bg-navy-900 text-white px-6 py-4 flex items-center justify-between border-b-4 border-gold-500">
+        <div>
+          <p class="text-xs text-gold-400 font-bold uppercase">Ficha de Gestão da Secretaria</p>
+          <h3 id="modalCandidateTitle" class="font-bold text-lg">TEO-2026-0001</h3>
+        </div>
+        <button id="closeModalBtn" type="button" class="text-slate-300 hover:text-white text-2xl leading-none">&times;</button>
+      </div>
+
+      <div class="p-6 space-y-5">
+        <div id="modalCandidateDetails" class="grid sm:grid-cols-2 gap-3 text-sm bg-slate-50 rounded-xl p-4 border border-slate-200"></div>
+
+        <!-- Actualização de Estado e Observações -->
+        <div class="space-y-3">
+          <label for="modalStatusSelect" class="block text-sm font-bold text-navy-900">Estado da Candidatura</label>
+          <select id="modalStatusSelect" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm font-semibold">
+            <option value="INSCRIÇÃO REGISTADA">INSCRIÇÃO REGISTADA</option>
+            <option value="EM ANÁLISE">EM ANÁLISE</option>
+            <option value="ADMITIDO">ADMITIDO</option>
+            <option value="LISTA DE ESPERA">LISTA DE ESPERA</option>
+            <option value="CANCELADO">CANCELADO</option>
+          </select>
+
+          <label for="modalObservacoes" class="block text-sm font-bold text-navy-900 pt-1">Observações Internas da Secretaria</label>
+          <textarea id="modalObservacoes" rows="3" placeholder="Ex.: Documentação conferida; turma de Sábado confirmada."
+            class="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm"></textarea>
+
+          <button id="saveCandidateStatusBtn" type="button" class="w-full py-3 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-bold text-sm shadow">
+            Guardar Estado e Observações
+          </button>
+        </div>
+
+        <!-- Acções de Comprovativo, Email e WhatsApp -->
+        <div class="pt-4 border-t border-slate-200 space-y-3">
+          <p class="text-xs font-bold uppercase text-slate-500">Comprovativo PDF, Email & WhatsApp</p>
+          <div class="flex flex-wrap gap-2.5">
+            <button id="modalDownloadPdfBtn" type="button" class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold">
+              ⬇ Gerar 2.ª Via PDF
+            </button>
+            <a id="modalDrivePdfLink" href="#" target="_blank" rel="noopener noreferrer" class="hidden px-3.5 py-2 rounded-lg bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold">
+              Abrir PDF no Google Drive ↗
+            </a>
+            <button id="modalResendEmailBtn" type="button" class="px-3.5 py-2 rounded-lg bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-bold">
+              ✉ Reenviar Email de Confirmação
+            </button>
+          </div>
+
+          <!-- Mensagens Rápidas WhatsApp para o Candidato -->
+          <div id="modalWhatsappBox" class="rounded-xl bg-emerald-50 border border-emerald-200 p-4 space-y-2.5">
+            <p class="text-xs font-bold text-emerald-900">Enviar Mensagem WhatsApp ao Candidato (1-Clique):</p>
+            <div class="flex flex-wrap gap-2">
+              <a id="waTplConfirm" href="#" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold">
+                Confirmar Recepção
+              </a>
+              <a id="waTplAdmit" href="#" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold">
+                Notificar Admissão
+              </a>
+              <a id="waTplStart" href="#" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold">
+                Aviso Início das Aulas
+              </a>
+              <a id="waTplFix" href="#" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-white border border-emerald-400 text-emerald-900 hover:bg-emerald-100 text-xs font-semibold">
+                Pedir Regularização
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts Modulares -->
+  <script src="../config/app.config.js"></script>
+  <script src="../utils/sanitizers.js"></script>
+  <script src="../utils/validators.js"></script>
+  <script src="../utils/whatsapp.js"></script>
+  <script src="../controls/api.client.js"></script>
+  <script src="../controls/admin.controller.js"></script>
+  <script src="../manage_pdf/logo-data.js"></script>
+  <script src="../manage_pdf/pdf-receipt-client.js"></script>
+  <script src="./js/admin-app.js"></script>
+</body>
+</html>

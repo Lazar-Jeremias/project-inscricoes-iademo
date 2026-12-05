@@ -1,0 +1,148 @@
+Sim. Podes utilizar o teu email pessoal **lazarjeremias@gmail.com** para desenvolver, configurar e fazer o deployment da aplicação. Isso não impede o funcionamento do sistema.
+
+Aliás, para esta primeira fase, é uma solução perfeitamente viável.
+
+Mas há uma distinção importante: **conta proprietária da aplicação, endereço de envio e identidade institucional são três coisas diferentes.**
+
+## 1. Como recomendo configurar
+
+| Componente | Email / Conta |
+|---|---|
+| Proprietário do projecto | lazarjeremias@gmail.com |
+| Google Apps Script | lazarjeremias@gmail.com |
+| Google Sheets | lazarjeremias@gmail.com |
+| Google Drive | lazarjeremias@gmail.com |
+| Conta de deployment | lazarjeremias@gmail.com |
+| Email institucional de envio | inscricoes@iademo.org (se disponível) |
+| Nome apresentado ao candidato | IADEMO – Formação Teológica |
+
+O email institucional é apenas uma sugestão de endereço. Não precisas de o criar imediatamente.
+
+## 2. Posso enviar emails com identidade IADEMO usando o meu Gmail?
+
+Existem três possibilidades:
+
+**Opção A — Utilizar directamente o teu Gmail**
+
+Os candidatos recebem uma mensagem enviada por:
+
+`lazarjeremias@gmail.com`
+
+O nome do remetente pode ser configurado como:
+
+`IADEMO | Formação Teológica`
+
+Esta é a alternativa mais simples.
+
+**Opção B — Utilizar um endereço institucional**
+
+Por exemplo:
+
+`inscricoes@iademo.org`
+
+Para isso, precisas de ter um domínio e uma conta de email institucional devidamente configurada.
+
+**Opção C — Utilizar o teu Gmail com um endereço alternativo institucional**
+
+É possível configurar um endereço alternativo (Send mail as) no Gmail, desde que tenhas autorização e verificação do endereço.
+
+O Google Apps Script deverá utilizar uma identidade de envio devidamente autorizada. Não basta colocar outro endereço no campo `From`.
+
+**A minha recomendação:** começa pela Opção A. Posteriormente, migra para a identidade institucional.
+
+## 3. O que acontece no deployment?
+
+Quando publicares o Google Apps Script Web App, terás duas configurações importantes:
+
+| Configuração | Valor recomendado |
+|---|---|
+| Execute as | Me (lazarjeremias@gmail.com) |
+| Who has access | Anyone |
+
+Isto significa:
+
+- A aplicação executa utilizando as permissões da tua conta.
+- Os candidatos não precisam de ter conta Google.
+- Os candidatos não precisam de autorização para aceder à tua Spreadsheet.
+- As inscrições são gravadas na tua Google Sheet.
+- Os comprovativos são armazenados no teu Google Drive.
+- Os emails são enviados através da tua conta autorizada.
+
+Atenção: como a aplicação será pública, precisaremos de implementar protecção contra spam, submissões automatizadas e utilização abusiva das quotas do Apps Script.
+
+Também deves considerar que a aplicação dependerá da disponibilidade e dos limites da tua conta Google.
+
+---
+
+# 4. Adiciona este requisito ao Master Prompt do Antigravity
+
+Recomendo acrescentar uma secção específica para gestão de contas e identidade institucional.
+
+## CONFIGURAÇÃO DE CONTAS GOOGLE E DEPLOYMENT
+
+A aplicação será inicialmente desenvolvida e administrada através da seguinte conta Google:
+
+EMAIL DO ADMINISTRADOR:
+lazarjeremias@gmail.com
+
+Esta conta será utilizada para:
+
+- Criar e administrar o projecto Google Apps Script.
+- Criar e gerir a Google Spreadsheet.
+- Armazenar os comprovativos no Google Drive.
+- Autorizar as integrações.
+- Executar o deployment da aplicação.
+
+CONFIGURAÇÃO DO DEPLOYMENT:
+
+- Execute as: Me (conta proprietária).
+- Who has access: Anyone, permitindo inscrições públicas sem autenticação Google.
+
+IDENTIDADE INSTITUCIONAL:
+
+Embora a infraestrutura seja inicialmente administrada através da conta pessoal, a aplicação deverá apresentar exclusivamente a identidade institucional da IADEMO.
+
+Nome do remetente:
+IADEMO | Formação Teológica.
+
+Email administrativo:
+lazarjeremias@gmail.com
+
+Email institucional de inscrições:
+CONFIGURÁVEL FUTURAMENTE.
+
+REQUISITOS:
+
+1. Separar a identidade visual institucional da conta técnica utilizada no backend.
+2. Não apresentar o email pessoal do administrador na página pública.
+3. Não apresentar o email pessoal nos comprovativos PDF.
+4. Permitir configurar posteriormente um endereço institucional de envio.
+5. Não assumir que existe autorização para enviar emails através de um endereço institucional ainda não verificado.
+6. Centralizar as configurações de email no ficheiro Config.gs.
+7. Não colocar credenciais ou tokens directamente no código frontend.
+8. Documentar o processo de alteração da conta administradora.
+9. Permitir uma futura transferência da administração para uma conta institucional da Igreja.
+
+O envio de emails deverá utilizar uma identidade efectivamente autorizada pelo Google.
+
+A aplicação deverá funcionar inicialmente com lazarjeremias@gmail.com, sem depender da existência de um endereço institucional.
+
+---
+
+## 5. Uma recomendação adicional
+
+Há algo que considero particularmente importante: **não tornar a tua conta pessoal uma dependência permanente da IADEMO.**
+
+Quando a aplicação estiver consolidada, recomendo criar uma conta institucional Google Workspace ou uma conta Google dedicada à administração do sistema.
+
+Assim, a Igreja poderá assumir a propriedade de:
+
+- Google Apps Script;
+- Google Sheets;
+- Google Drive;
+- Emails de confirmação;
+- Configurações e documentação.
+
+O teu Gmail poderá continuar como administrador técnico autorizado, se a Igreja assim decidir.
+
+**Conclusão:** podes começar tranquilamente com `lazarjeremias@gmail.com`. O deployment não será prejudicado. O importante é separar a conta que administra a infraestrutura da identidade institucional que os candidatos visualizam.

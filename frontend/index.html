@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="pt" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portal Oficial de Inscrições — Cursos de Formação em Teologia da IADEMO.">
+  <title>Formação Teológica — IADEMO | Inscrições Online</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#091b2d',
+              900: '#0f2942',
+              800: '#163a5f',
+              700: '#1e4b7a'
+            },
+            gold: {
+              600: '#a9821c',
+              500: '#c59b27',
+              400: '#d8b13c',
+              100: '#fef9c3',
+              50: '#fefce8'
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- jsPDF via CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body class="antialiased text-slate-800 selection:bg-gold-100 selection:text-navy-900">
+
+  <!-- CABEÇALHO INSTITUCIONAL -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <a href="#topo" class="flex items-center gap-3.5 min-w-0">
+          <img id="headerLogo" src="./assets/logo.png" alt="Logotipo IADEMO" class="h-14 w-auto object-contain rounded bg-white p-0.5 border border-slate-100 shrink-0">
+          <div class="min-w-0">
+            <p id="headerChurchName" class="text-sm sm:text-base font-bold text-navy-900 truncate">IADEMO — Igreja Assembleia de Deus em Moçambique</p>
+            <p id="headerDeptName" class="text-xs sm:text-sm font-medium text-gold-600 truncate">Departamento de Formação Teológica</p>
+          </div>
+        </a>
+
+        <!-- Navegação Desktop -->
+        <nav aria-label="Navegação Principal" class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-700">
+          <a href="#apresentacao" class="hover:text-navy-900 transition-colors">Apresentação</a>
+          <a href="#cursos" class="hover:text-navy-900 transition-colors">Cursos</a>
+          <a href="#horarios-info" class="hover:text-navy-900 transition-colors">Horários</a>
+          <a href="#faq" class="hover:text-navy-900 transition-colors">Perguntas</a>
+          <a href="#contactos" class="hover:text-navy-900 transition-colors">Contactos</a>
+          <a href="#inscricao" class="inline-flex items-center justify-center px-4 py-2.5 rounded-lg bg-navy-900 text-white font-semibold hover:bg-navy-800 transition-colors shadow-sm">
+            Inscrever-me
+          </a>
+        </nav>
+
+        <!-- Botão Mobile -->
+        <button id="mobileMenuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Abrir menu de navegação" class="md:hidden p-2.5 rounded-lg text-navy-900 hover:bg-slate-100">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu Mobile -->
+    <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-slate-200 px-4 pt-3 pb-5 space-y-2">
+      <a href="#apresentacao" class="block py-2 px-3 rounded-lg text-slate-700 font-medium hover:bg-slate-50">Apresentação</a>
+      <a href="#cursos" class="block py-2 px-3 rounded-lg text-slate-700 font-medium hover:bg-slate-50">Cursos Disponíveis</a>
+      <a href="#horarios-info" class="block py-2 px-3 rounded-lg text-slate-700 font-medium hover:bg-slate-50">Horários</a>
+      <a href="#faq" class="block py-2 px-3 rounded-lg text-slate-700 font-medium hover:bg-slate-50">Perguntas Frequentes</a>
+      <a href="#contactos" class="block py-2 px-3 rounded-lg text-slate-700 font-medium hover:bg-slate-50">Contactos</a>
+      <a href="#inscricao" class="block text-center py-3 px-4 mt-2 rounded-lg bg-gold-500 text-navy-950 font-bold hover:bg-gold-400">
+        INSCREVER-ME AGORA
+      </a>
+    </div>
+  </header>
+
+  <main id="topo">
+    <!-- HERO SECTION -->
+    <section class="hero-gradient text-white py-16 sm:py-24 relative overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="grid lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-8 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-gold-100 text-xs sm:text-sm font-semibold tracking-wide">
+              <span id="heroStatusDot" class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+              <span id="heroCycleBadge">Inscrições Abertas • Ciclo Formativo <span id="heroYear">2026</span></span>
+            </div>
+
+            <h1 class="font-institutional text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-tight">
+              FORMAÇÃO TEOLÓGICA
+            </h1>
+
+            <p id="heroSubtitle" class="text-base sm:text-xl text-slate-200 max-w-2xl leading-relaxed">
+              Cresça no conhecimento da Palavra de Deus, fortaleça a sua fé e prepare-se para servir melhor na obra do Senhor.
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-4 pt-2">
+              <a href="#inscricao" class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl bg-gold-500 text-navy-950 font-extrabold text-base hover:bg-gold-400 transition-all shadow-lg">
+                <span>INSCREVER-ME AGORA</span>
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                </svg>
+              </a>
+              <a href="#cursos" class="inline-flex items-center justify-center px-6 py-4 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-base border border-white/25 transition-all">
+                Consultar Cursos Disponíveis
+              </a>
+            </div>
+          </div>
+
+          <!-- Cartão Institucional Lateral -->
+          <div class="lg:col-span-4">
+            <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-6 sm:p-7 space-y-4 shadow-2xl">
+              <div class="flex items-center gap-4">
+                <div class="bg-white rounded-xl p-2 shrink-0">
+                  <img id="heroCardLogo" src="./assets/logo.png" alt="Símbolo IADEMO" class="h-16 w-auto object-contain">
+                </div>
+                <div>
+                  <p class="text-xs uppercase tracking-wider text-gold-100 font-semibold">Ensino Bíblico Estruturado</p>
+                  <p class="font-institutional text-lg font-bold text-white">IADEMO</p>
+                  <p class="text-xs text-slate-200">Comprovativo Oficial Imediato em PDF</p>
+                </div>
+              </div>
+              <hr class="border-white/15">
+              <ul class="space-y-2.5 text-sm text-slate-100">
+                <li class="flex items-start gap-2.5">
+                  <span class="text-gold-400 font-bold">✓</span>
+                  <span>Inscrição rápida em computador ou smartphone</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-gold-400 font-bold">✓</span>
+                  <span>Turmas a meio da semana ou aos sábados</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-gold-400 font-bold">✓</span>
+                  <span>Recibo PDF imediato com código único oficial</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. APRESENTAÇÃO DA FORMAÇÃO -->
+    <section id="apresentacao" class="py-16 sm:py-20 bg-white border-b border-slate-200/70">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-5">
+        <p class="text-xs font-bold uppercase tracking-widest text-gold-600">Vocação, Doutrina e Serviço</p>
+        <h2 class="font-institutional text-2xl sm:text-4xl font-bold text-navy-900">
+          Preparação Bíblica Sólida para Toda a Igreja
+        </h2>
+        <div class="gold-divider mx-auto"></div>
+        <p class="text-slate-600 text-base sm:text-lg leading-relaxed max-w-3xl mx-auto">
+          O programa de <strong>Formação Teológica da IADEMO</strong> foi concebido para edificar membros, jovens, catecúmenos, ensinadores e obreiros através do estudo sistemático, fiel e prático das Sagradas Escrituras, promovendo maturidade espiritual e excelência no serviço cristão.
+        </p>
+      </div>
+    </section>
+
+    <!-- 2. CURSOS DISPONÍVEIS -->
+    <section id="cursos" class="py-16 sm:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-12 space-y-3">
+          <p class="text-xs font-bold uppercase tracking-widest text-gold-600">Plano Curricular</p>
+          <h2 class="font-institutional text-2xl sm:text-4xl font-bold text-navy-900">Cursos Disponíveis</h2>
+          <div class="gold-divider mx-auto"></div>
+          <p class="text-slate-600 text-sm sm:text-base">
+            Consulte as disciplinas abertas neste ciclo e clique em <strong>Inscrever neste curso</strong> para preencher o formulário.
+          </p>
+        </div>
+
+        <div id="coursesGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Renderizado dinamicamente via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. BENEFÍCIOS DA FORMAÇÃO -->
+    <section id="beneficios" class="py-16 sm:py-20 bg-navy-900 text-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-12 space-y-3">
+          <p class="text-xs font-bold uppercase tracking-widest text-gold-400">Porquê Estudar Connosco</p>
+          <h2 class="font-institutional text-2xl sm:text-4xl font-bold">Benefícios da Formação</h2>
+          <div class="gold-divider mx-auto"></div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <article class="bg-white/5 border border-white/10 rounded-2xl p-6 space-y-3">
+            <div class="w-11 h-11 rounded-xl bg-gold-500/20 text-gold-400 flex items-center justify-center font-bold text-lg">01</div>
+            <h3 class="font-bold text-lg text-white">Fundamento Bíblico Fiel</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">Estudo aprofundado e contextualizado do Antigo e do Novo Testamento com fidelidade doutrinária.</p>
+          </article>
+          <article class="bg-white/5 border border-white/10 rounded-2xl p-6 space-y-3">
+            <div class="w-11 h-11 rounded-xl bg-gold-500/20 text-gold-400 flex items-center justify-center font-bold text-lg">02</div>
+            <h3 class="font-bold text-lg text-white">Capacitação Ministerial</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">Ferramentas práticas para pregação, ensino na Escola Dominical, liderança e acompanhamento pastoral.</p>
+          </article>
+          <article class="bg-white/5 border border-white/10 rounded-2xl p-6 space-y-3">
+            <div class="w-11 h-11 rounded-xl bg-gold-500/20 text-gold-400 flex items-center justify-center font-bold text-lg">03</div>
+            <h3 class="font-bold text-lg text-white">Horários Flexíveis</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">Duas opções pensadas para estudantes e trabalhadores: pós-laboral durante a semana ou sábados de manhã.</p>
+          </article>
+          <article class="bg-white/5 border border-white/10 rounded-2xl p-6 space-y-3">
+            <div class="w-11 h-11 rounded-xl bg-gold-500/20 text-gold-400 flex items-center justify-center font-bold text-lg">04</div>
+            <h3 class="font-bold text-lg text-white">Acompanhamento Próximo</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">Corpo docente dedicado do Departamento de Formação Teológica da IADEMO e material estruturado.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. HORÁRIOS -->
+    <section id="horarios-info" class="py-16 sm:py-20 bg-white border-b border-slate-200/70">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
+          <p class="text-xs font-bold uppercase tracking-widest text-gold-600">Regimes de Estudo</p>
+          <h2 class="font-institutional text-2xl sm:text-4xl font-bold text-navy-900">Horários Disponíveis</h2>
+          <div class="gold-divider mx-auto"></div>
+          <p class="text-slate-600 text-sm sm:text-base">Escolha no formulário o regime mais adequado à sua rotina semanal.</p>
+        </div>
+
+        <div id="schedulesShowcase" class="grid md:grid-cols-2 gap-6">
+          <!-- Renderizado dinamicamente via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. FORMULÁRIO DE INSCRIÇÃO -->
+    <section id="inscricao" class="py-16 sm:py-24">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-10 space-y-3">
+          <p class="text-xs font-bold uppercase tracking-widest text-gold-600">Registo Oficial Online</p>
+          <h2 class="font-institutional text-2xl sm:text-4xl font-bold text-navy-900">Formulário de Inscrição</h2>
+          <div class="gold-divider mx-auto"></div>
+          <p class="text-slate-600 text-sm sm:text-base">
+            Preencha cuidadosamente os dados abaixo. Após confirmar, receberá imediatamente o seu comprovativo oficial em PDF.
+          </p>
+        </div>
+
+        <!-- AVISO QUANDO INSCRIÇÕES ESTIVEREM ENCERRADAS -->
+        <div id="closedRegistrationsCard" class="hidden bg-amber-50 border-2 border-amber-300 rounded-2xl p-8 text-center space-y-4 shadow-md">
+          <div class="w-14 h-14 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center mx-auto font-bold text-2xl">!</div>
+          <h3 class="font-institutional text-xl font-bold text-navy-900">Inscrições Encerradas no Momento</h3>
+          <p id="closedRegistrationsMessage" class="text-slate-700 text-sm sm:text-base max-w-xl mx-auto"></p>
+          <div class="pt-2">
+            <a id="closedWhatsappBtn" href="https://wa.me/258843608914" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-emerald-700 text-white font-semibold hover:bg-emerald-800 transition-colors">
+              Falar com a Secretaria no WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <!-- CARTÃO DO FORMULÁRIO -->
+        <div id="registrationFormCard" class="bg-white rounded-2xl shadow-xl border border-slate-200/90 overflow-hidden">
+          <div class="bg-navy-900 px-6 sm:px-8 py-5 border-b-4 border-gold-500 flex items-center justify-between">
+            <div>
+              <h3 class="text-white font-bold text-base sm:text-lg">Ficha de Candidatura — Formação Teológica</h3>
+              <p class="text-slate-300 text-xs">Os campos assinalados com <span class="text-gold-400 font-bold">*</span> são obrigatórios.</p>
+            </div>
+            <span class="hidden sm:inline-block px-3 py-1 rounded-md bg-white/10 text-gold-100 text-xs font-semibold">IADEMO</span>
+          </div>
+
+          <form id="registrationForm" novalidate class="p-6 sm:p-8 space-y-8">
+            <!-- Alerta Geral de Erro -->
+            <div id="formGlobalAlert" role="alert" aria-live="polite" class="hidden rounded-xl bg-red-50 border border-red-200 p-4 text-sm text-red-800 font-medium"></div>
+
+            <!-- Honeypot invisível anti-spam -->
+            <div class="hp-trap" aria-hidden="true">
+              <label for="website_url">Não preencher este campo</label>
+              <input type="text" id="website_url" name="website_url" tabindex="-1" autocomplete="off">
+            </div>
+
+            <!-- SECÇÃO 6.1 — DADOS PESSOAIS -->
+            <fieldset class="space-y-5">
+              <legend class="text-base sm:text-lg font-bold text-navy-900 flex items-center gap-2.5 pb-2 border-b border-slate-200 w-full">
+                <span class="w-7 h-7 rounded-full bg-navy-900 text-gold-400 text-xs font-extrabold inline-flex items-center justify-center">1</span>
+                <span>Dados Pessoais</span>
+              </legend>
+
+              <!-- Nome Completo -->
+              <div>
+                <label for="nomeCompleto" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                  Nome Completo <span class="text-red-600">*</span>
+                </label>
+                <input type="text" id="nomeCompleto" name="nomeCompleto" required maxlength="120" autocomplete="name"
+                  placeholder="Ex.: João Mateus Mondlane"
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/50 focus:bg-white text-slate-900 text-base transition-colors">
+                <p id="err-nomeCompleto" aria-live="polite" class="mt-1.5 text-xs font-medium text-red-600 hidden"></p>
+              </div>
+
+              <!-- Sexo & Idade -->
+              <div class="grid sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="sexo" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                    Sexo <span class="text-red-600">*</span>
+                  </label>
+                  <select id="sexo" name="sexo" required
+                    class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/50 focus:bg-white text-slate-900 text-base transition-colors">
+                    <option value="">Seleccione...</option>
+                    <option value="Masculino">Masculino</option>
+                    <option value="Feminino">Feminino</option>
+                  </select>
+                  <p id="err-sexo" aria-live="polite" class="mt-1.5 text-xs font-medium text-red-600 hidden"></p>
+                </div>
+
+                <div>
+                  <label for="idade" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                    Idade (12 a 99 anos) <span class="text-red-600">*</span>
+                  </label>
+                  <input type="number" id="idade" name="idade" min="12" max="99" inputmode="numeric" required
+                    placeholder="Ex.: 24"
+                    class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/50 focus:bg-white text-slate-900 text-base transition-colors">
+                  <p id="err-idade" aria-live="polite" class="mt-1.5 text-xs font-medium text-red-600 hidden"></p>
+                </div>
+              </div>
+
+              <!-- Classe / Nível -->
+              <div>
+                <label for="classe" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                  Classe / Nível Académico ou Eclesiástico <span class="text-red-600">*</span>
+                </label>
+                <select id="classe" name="classe" required
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/50 focus:bg-white text-slate-900 text-base transition-colors">
+                  <option value="">Seleccione o seu nível...</option>
+                </select>
+                <p id="err-classe" aria-live="polite" class="mt-1.5 text-xs font-medium text-red-600 hidden"></p>
+              </div>
+
+              <!-- Nota da Regra de Contacto -->
+              <div class="rounded-xl bg-slate-50 border border-slate-200 px-4 py-3 text-xs text-slate-600">
+                <strong>Contacto do Candidato:</strong> Preencha pelo menos <strong>Telefone</strong> ou <strong>Email</strong> (recomendamos preencher ambos para receber confirmação também por correio electrónico).
+              </div>
+
+              <!-- Telefone (+258) & Email -->
+              <div class="grid sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="telefone" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                    Número de Telefone (Moçambique)
+                  </label>
+                  <div class="flex rounded-xl shadow-sm">
+                    <span class="inline-flex items-center px-3.5 rounded-l-xl border border-r-0 border-slate-300 bg-slate-100 text-slate-700 font-semibold text-sm select-none">
+                      +258
+                    </span>
+                    <input type="tel" id="telefone" name="telefone" inputmode="tel" autocomplete="tel"
+                      placeholder="84 123 4567"
+                      class="w-full px-3.5 py-3 rounded-r-xl border border-slate-300 bg-slate-50/50 focus:bg-white text-slate-900 text-base transition-colors">
+                  </div>
+                  <p class="mt-1 text-[11px] text-slate-500">Operadoras aceites: 82, 83, 84, 85, 86 ou 87 (9 dígitos).</p>
+                  <p id="err-telefone" aria-live="polite" class="mt-1 text-xs font-medium text-red-600 hidden"></p>
+                </div>
+
+                <div>
+                  <label for="email" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                    Endereço de Email <span class="text-slate-400 font-normal">(opcional)</span>
+                  </label>
+                  <input type="email" id="email" name="email" autocomplete="email"
+                    placeholder="exemplo@dominio.com"
+                    class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/50 focus:bg-white text-slate-900 text-base transition-colors">
+                  <p class="mt-1 text-[11px] text-slate-500">Se preenchido, enviaremos cópia do comprovativo por email.</p>
+                  <p id="err-email" aria-live="polite" class="mt-1 text-xs font-medium text-red-600 hidden"></p>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- SECÇÃO 6.2 — DADOS DA FORMAÇÃO -->
+            <fieldset class="space-y-5 pt-2">
+              <legend class="text-base sm:text-lg font-bold text-navy-900 flex items-center gap-2.5 pb-2 border-b border-slate-200 w-full">
+                <span class="w-7 h-7 rounded-full bg-navy-900 text-gold-400 text-xs font-extrabold inline-flex items-center justify-center">2</span>
+                <span>Dados da Formação</span>
+              </legend>
+
+              <!-- Curso Pretendido -->
+              <div>
+                <label for="curso" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                  Curso Pretendido <span class="text-red-600">*</span>
+                </label>
+                <select id="curso" name="curso" required
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/50 focus:bg-white text-slate-900 text-base transition-colors">
+                  <option value="">Seleccione o curso...</option>
+                </select>
+                <p id="err-curso" aria-live="polite" class="mt-1.5 text-xs font-medium text-red-600 hidden"></p>
+              </div>
+
+              <!-- Horário (Cards Seleccionáveis) -->
+              <div>
+                <span class="block text-sm font-semibold text-slate-800 mb-2">
+                  Escolha o Horário <span class="text-red-600">*</span>
+                </span>
+                <input type="hidden" id="horario" name="horario" value="">
+                <div id="scheduleCardsContainer" role="radiogroup" aria-label="Escolha o horário" class="grid sm:grid-cols-2 gap-4">
+                  <!-- Cards gerados dinamicamente -->
+                </div>
+                <p id="err-horario" aria-live="polite" class="mt-1.5 text-xs font-medium text-red-600 hidden"></p>
+              </div>
+
+              <!-- Consentimento de Privacidade -->
+              <div class="pt-2">
+                <label for="consentimento" class="flex items-start gap-3 p-4 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer hover:bg-slate-100/70 transition-colors">
+                  <input type="checkbox" id="consentimento" name="consentimento" class="mt-1 h-5 w-5 rounded border-slate-300 text-navy-900 focus:ring-gold-500">
+                  <span class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                    Autorizo o tratamento dos meus dados pessoais exclusivamente pelo <strong>Departamento de Formação Teológica da IADEMO</strong> para efeitos de inscrição académica, emissão de comprovativo e comunicações institucionais sobre as aulas. <span class="text-red-600 font-bold">*</span>
+                  </span>
+                </label>
+                <p id="err-consentimento" aria-live="polite" class="mt-1.5 text-xs font-medium text-red-600 hidden"></p>
+              </div>
+            </fieldset>
+
+            <!-- Botão Submeter -->
+            <div class="pt-2">
+              <button id="submitBtn" type="submit"
+                class="w-full py-4 px-6 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-extrabold text-base sm:text-lg shadow-lg transition-all flex items-center justify-center gap-3 disabled:opacity-60 disabled:cursor-not-allowed">
+                <span id="submitBtnSpinner" class="hidden w-5 h-5 border-2 border-white border-t-transparent rounded-full spinner"></span>
+                <span id="submitBtnText">CONFIRMAR INSCRIÇÃO</span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- ECRÃ DE SUCESSO PÓS-INSCRIÇÃO -->
+        <div id="successCard" class="hidden bg-white rounded-2xl shadow-2xl border-2 border-emerald-500/40 overflow-hidden">
+          <div class="bg-emerald-700 text-white px-6 sm:px-8 py-6 text-center space-y-2">
+            <div class="w-14 h-14 rounded-full bg-white/20 flex items-center justify-center mx-auto text-2xl font-bold">✓</div>
+            <p class="text-xs uppercase tracking-widest text-emerald-100 font-semibold">Estado Oficial: INSCRIÇÃO REGISTADA</p>
+            <h3 class="font-institutional text-2xl sm:text-3xl font-bold">Inscrição Registada com Sucesso!</h3>
+          </div>
+
+          <div class="p-6 sm:p-8 space-y-6">
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 text-center space-y-1">
+              <p class="text-xs uppercase tracking-wider text-slate-500 font-semibold">Número Oficial de Inscrição</p>
+              <p id="resIdInscricao" class="text-2xl sm:text-3xl font-black text-navy-900 tracking-wide">TEO-2026-0001</p>
+              <p id="resDataHora" class="text-xs text-slate-500"></p>
+            </div>
+
+            <dl class="grid sm:grid-cols-2 gap-4 text-sm bg-white border border-slate-200 rounded-xl p-5">
+              <div>
+                <dt class="text-xs text-slate-500 font-semibold">Candidato(a)</dt>
+                <dd id="resNome" class="font-bold text-slate-900 mt-0.5"></dd>
+              </div>
+              <div>
+                <dt class="text-xs text-slate-500 font-semibold">Contacto Registado</dt>
+                <dd id="resContacto" class="font-medium text-slate-800 mt-0.5"></dd>
+              </div>
+              <div>
+                <dt class="text-xs text-slate-500 font-semibold">Curso Seleccionado</dt>
+                <dd id="resCurso" class="font-bold text-navy-900 mt-0.5"></dd>
+              </div>
+              <div>
+                <dt class="text-xs text-slate-500 font-semibold">Horário</dt>
+                <dd id="resHorario" class="font-medium text-slate-800 mt-0.5"></dd>
+              </div>
+            </dl>
+
+            <div id="resEmailNotice" class="rounded-xl bg-blue-50 border border-blue-200 px-4 py-3 text-xs sm:text-sm text-blue-900"></div>
+
+            <!-- Botões de Comprovativo PDF & WhatsApp -->
+            <div class="grid sm:grid-cols-2 gap-3.5 no-print">
+              <button id="downloadPdfAgainBtn" type="button"
+                class="inline-flex items-center justify-center gap-2 py-3.5 px-5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-bold text-sm shadow transition-colors">
+                <span>⬇ Descarregar Comprovativo (PDF)</span>
+              </button>
+
+              <button id="printReceiptBtn" type="button"
+                class="inline-flex items-center justify-center gap-2 py-3.5 px-5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm border border-slate-300 transition-colors">
+                <span>🖨 Imprimir Comprovativo</span>
+              </button>
+
+              <a id="sendWhatsappConfirmBtn" href="#" target="_blank" rel="noopener noreferrer"
+                class="sm:col-span-2 inline-flex items-center justify-center gap-2 py-3.5 px-5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm shadow transition-colors">
+                <span>Enviar Confirmação para o WhatsApp da Secretaria (+258 84 360 8914)</span>
+              </a>
+            </div>
+
+            <div class="rounded-xl bg-amber-50 border border-amber-200 p-4 text-xs text-amber-950 space-y-1">
+              <p class="font-bold">Nota da Secretaria:</p>
+              <p>Aguarde informações adicionais da secretaria sobre o início das aulas. Apresente este comprovativo na secretaria da Igreja sempre que solicitado.</p>
+            </div>
+
+            <div class="text-center pt-2 no-print">
+              <button id="newRegistrationBtn" type="button" class="text-sm font-semibold text-navy-800 hover:underline">
+                Realizar outra inscrição
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. PERGUNTAS FREQUENTES -->
+    <section id="faq" class="py-16 sm:py-20 bg-white border-t border-slate-200/70">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12 space-y-3">
+          <p class="text-xs font-bold uppercase tracking-widest text-gold-600">Esclarecimentos</p>
+          <h2 class="font-institutional text-2xl sm:text-4xl font-bold text-navy-900">Perguntas Frequentes</h2>
+          <div class="gold-divider mx-auto"></div>
+        </div>
+
+        <div id="faqContainer" class="space-y-4">
+          <!-- Renderizado dinamicamente -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. CONTACTOS INSTITUCIONAIS -->
+    <section id="contactos" class="py-16 sm:py-20 bg-slate-100 border-t border-slate-200">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-white rounded-2xl shadow-md border border-slate-200 p-6 sm:p-10 grid md:grid-cols-12 gap-8 items-center">
+          <div class="md:col-span-7 space-y-4">
+            <p class="text-xs font-bold uppercase tracking-widest text-gold-600">Atendimento ao Candidato</p>
+            <h2 class="font-institutional text-2xl sm:text-3xl font-bold text-navy-900">Contactos Institucionais</h2>
+            <p id="contactLocation" class="text-sm sm:text-base text-slate-600">
+              Secretaria do Departamento de Formação Teológica — IADEMO (Moçambique)
+            </p>
+            <p id="contactHours" class="text-sm text-slate-600">
+              <strong>Horário de Atendimento:</strong> Segunda a Sexta (08h30 – 17h00) | Sábados (08h00 – 12h00)
+            </p>
+            <p id="contactPublicEmailWrap" class="hidden text-sm text-slate-600">
+              <strong>Email Institucional:</strong> <span id="contactPublicEmail"></span>
+            </p>
+          </div>
+
+          <div class="md:col-span-5 flex flex-col gap-3">
+            <a id="contactWhatsappBtn" href="https://wa.me/258843608914" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2.5 py-4 px-6 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm sm:text-base shadow-md transition-colors text-center">
+              <span>WhatsApp Secretaria: <span id="contactWhatsappNumber">+258 84 360 8914</span></span>
+            </a>
+            <p class="text-xs text-center text-slate-500">
+              Clique para iniciar conversa directa no WhatsApp com a Secretaria.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 8. RODAPÉ -->
+  <footer class="bg-navy-950 text-slate-300 py-10 border-t-4 border-gold-500">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+      <div class="flex items-center gap-3">
+        <img id="footerLogo" src="./assets/logo.png" alt="IADEMO" class="h-10 w-auto bg-white rounded p-0.5">
+        <div>
+          <p id="footerChurchName" class="font-bold text-white">IADEMO — Igreja Assembleia de Deus em Moçambique</p>
+          <p class="text-slate-400">Departamento de Formação Teológica • Todos os direitos reservados</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-5">
+        <a href="#topo" class="hover:text-gold-400 transition-colors">Voltar ao topo ↑</a>
+        <a id="adminPortalLink" href="/admin/" class="text-slate-400 hover:text-gold-400 transition-colors">Área da Secretaria</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Camadas Modulares (Clean Architecture) -->
+  <script src="../config/app.config.js"></script>
+  <script src="../utils/sanitizers.js"></script>
+  <script src="../utils/validators.js"></script>
+  <script src="../utils/whatsapp.js"></script>
+  <script src="../controls/api.client.js"></script>
+  <script src="../controls/registration.controller.js"></script>
+  <script src="../manage_pdf/logo-data.js"></script>
+  <script src="../manage_pdf/pdf-receipt-client.js"></script>
+  <script src="./js/public-app.js"></script>
+</body>
+</html>

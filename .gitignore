@@ -1,0 +1,16 @@
+# Ambiente virtual Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Segredos locais e credenciais CLI
+.env
+.clasp.json
+
+# Base de dados local de simulação (nunca enviar dados de teste para produção)
+db/local_dev_db.json
+
+# Ficheiros temporários de sistema
+.DS_Store
+Thumbs.db

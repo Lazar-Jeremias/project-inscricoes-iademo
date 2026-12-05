@@ -1,0 +1,55 @@
+{
+  "spreadsheetName": "BD_FORMACAO_TEOLOGICA",
+  "driveFolderName": "COMPROVATIVOS_FORMACAO_TEOLOGICA_IADEMO",
+  "sheets": {
+    "INSCRICOES": {
+      "description": "Registo oficial de todas as candidaturas submetidas",
+      "columns": [
+        "ID_INSCRICAO",
+        "DATA_INSCRICAO",
+        "NOME_COMPLETO",
+        "SEXO",
+        "IDADE",
+        "CLASSE",
+        "TELEFONE",
+        "EMAIL",
+        "CURSO",
+        "HORARIO",
+        "ESTADO_INSCRICAO",
+        "PDF_ID",
+        "PDF_LINK_PRIVADO",
+        "ESTADO_EMAIL",
+        "OBSERVACOES"
+      ]
+    },
+    "CONFIGURACOES": {
+      "description": "Parâmetros institucionais editáveis pela direcção sem alterar código",
+      "columns": [
+        "CHAVE",
+        "VALOR",
+        "DESCRICAO",
+        "ACTUALIZADO_EM"
+      ]
+    },
+    "LOGS": {
+      "description": "Registo técnico de operações, sucessos e erros",
+      "columns": [
+        "DATA_HORA",
+        "TIPO_OPERACAO",
+        "ID_INSCRICAO",
+        "RESULTADO",
+        "DETALHES_ERRO"
+      ]
+    },
+    "AUDITORIA_ADMIN": {
+      "description": "Rasto de auditoria das acções realizadas no Painel do Administrador",
+      "columns": [
+        "DATA_HORA",
+        "OPERADOR",
+        "ACCAO",
+        "ALVO_ID",
+        "DETALHES"
+      ]
+    }
+  }
+}
