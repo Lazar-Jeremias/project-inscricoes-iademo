@@ -7,6 +7,7 @@ __pycache__/
 # Segredos locais e credenciais CLI
 .env
 .clasp.json
+.netlify/
 
 # Base de dados local de simulação e pasta temporária de build estático
 db/local_dev_db.json
