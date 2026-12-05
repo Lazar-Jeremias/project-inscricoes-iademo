@@ -2,6 +2,9 @@
 
 Aplicação web institucional completa (Portal Público de Inscrições, Geração de Comprovativos PDF, Integração WhatsApp `+258 84 360 8914`, Confirmações por Email, Painel do Administrador e Backend Google Apps Script + Google Sheets), construída com **Arquitectura Limpa** e **Sistema de 16 Agent Skills**.
 
+- **Portal Oficial de Inscrições (Público):** https://app-iademo-formacao-teologica-inscricoes.netlify.app
+- **Painel da Secretaria / Administrador:** https://app-iademo-formacao-teologica-inscricoes.netlify.app/admin
+
 ---
 
 ## 1. Estrutura de Pastas (Arquitectura Limpa)

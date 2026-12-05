@@ -34,9 +34,10 @@
 ---
 
 ## 3. Links Activos de Produção & Último Clique de Autorização OAuth
+- **Portal Oficial Público (URL Amigável Netlify):** `https://app-iademo-formacao-teologica-inscricoes.netlify.app`
+- **Página do Administrador (URL Amigável Netlify):** `https://app-iademo-formacao-teologica-inscricoes.netlify.app/admin`
 - **Repositório GitHub (`main`):** `https://github.com/Lazar-Jeremias/project-inscricoes-iademo`
-- **Portal Público no GitHub Pages:** `https://lazar-jeremias.github.io/project-inscricoes-iademo/`
-- **Painel Admin no GitHub Pages:** `https://lazar-jeremias.github.io/project-inscricoes-iademo/admin/`
+- **Portal Alternativo (GitHub Pages):** `https://lazar-jeremias.github.io/project-inscricoes-iademo/`
 - **Editor do Projecto Google Apps Script (já com os 14 ficheiros enviados via `clasp`):** `https://script.google.com/d/1761l5uRS5hir4SXDotQIpSV3a_AzQSHl7VbOIfKwF_iwwQzNGECShoCF/edit`
 - **Endpoint Web App (`/exec` ligado em `config/app.config.js`):** `https://script.google.com/macros/s/AKfycbwBEOxP598d60WBNfUJboOiRCeF-8ODLeXpIyAFz4NCTps2EKCW564Dt5yqB_Vipvv-zw/exec`
 - **Única acção manual restante no browser da conta proprietária:** Abrir o link do Editor acima, seleccionar `Database.gs` → função **`setupProject`** → clicar em **Executar (Run)** e **Permitir** o acesso ao Sheets/Drive/Gmail para inicializar a `BD_FORMACAO_TEOLOGICA`, gerar o `ADMIN_ACCESS_PIN` e desbloquear o endpoint `/exec`.
