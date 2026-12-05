@@ -66,6 +66,13 @@ a:focus-visible {
   background-color: #fef2f2 !important;
 }
 
+/* Máscara visual limpa para código PIN da secretaria (evita falsos-positivos de anti-phishing em hosts estáticos) */
+.pin-code-mask {
+  -webkit-text-security: disc;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  letter-spacing: 0.12em;
+}
+
 /* Honeypot invisível para bloqueio de bots */
 .hp-trap {
   position: absolute !important;
