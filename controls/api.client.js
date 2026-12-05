@@ -19,10 +19,18 @@
     if (typeof window !== 'undefined' && window.IADEMO_API_URL) {
       return window.IADEMO_API_URL;
     }
+    // Em servidor local de desenvolvimento (localhost / 127.0.0.1), usar /api local por omissão
+    if (
+      typeof window !== 'undefined' &&
+      window.location &&
+      (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') &&
+      !window.IADEMO_FORCE_REMOTE_API
+    ) {
+      return '/api';
+    }
     if (cfg.apiEndpoint && String(cfg.apiEndpoint).trim() !== '') {
       return String(cfg.apiEndpoint).trim();
     }
-    // Servidor local Python (scripts/dev_server.py)
     return '/api';
   }
 

@@ -23,13 +23,13 @@ function doGet(e) {
   }
 
   if (params.page === 'admin') {
-    return HtmlService.createHtmlOutputFromFile('Admin')
+    return HtmlService.createHtmlOutputFromFile('AdminView')
       .setTitle('Painel do Administrador — Formação Teológica IADEMO')
       .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.DEFAULT)
       .addMetaTag('viewport', 'width=device-width, initial-scale=1.0');
   }
 
-  return HtmlService.createHtmlOutputFromFile('Index')
+  return HtmlService.createHtmlOutputFromFile('IndexView')
     .setTitle('Formação Teológica — IADEMO | Inscrições Online')
     .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.DEFAULT)
     .addMetaTag('viewport', 'width=device-width, initial-scale=1.0');

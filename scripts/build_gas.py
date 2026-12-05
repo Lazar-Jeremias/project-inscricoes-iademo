@@ -6,8 +6,8 @@ Compila os módulos limpos de:
 num pacote pronto para Google Apps Script em dist/gas/:
   - appsscript.json
   - Code.gs, Config.gs, Utils.gs, Security.gs, Database.gs, PDF.gs, Email.gs, WhatsApp.gs, Registration.gs, Admin.gs, LogoData.gs
-  - Index.html (Portal Público auto-contido com CSS + JS + Logotipo Base64 embutidos)
-  - Admin.html (Painel do Administrador auto-contido com CSS + JS + Logotipo Base64 embutidos)
+  - IndexView.html (Portal Público auto-contido com CSS + JS + Logotipo Base64 embutidos)
+  - AdminView.html (Painel do Administrador auto-contido com CSS + JS + Logotipo Base64 embutidos)
 """
 
 from __future__ import annotations
@@ -75,17 +75,17 @@ def build() -> None:
             shutil.copy2(item, DIST_GAS / item.name)
             copied_gs.append(item.name)
 
-    # Gerar Index.html e Admin.html auto-contidos para o HtmlService do Google Apps Script
+    # Gerar IndexView.html e AdminView.html auto-contidos (nomes distintos de Admin.gs na API GAS)
     index_bundled = inline_assets(ROOT / "frontend" / "index.html")
-    (DIST_GAS / "Index.html").write_text(index_bundled, encoding="utf-8")
+    (DIST_GAS / "IndexView.html").write_text(index_bundled, encoding="utf-8")
 
     admin_bundled = inline_assets(ROOT / "admin" / "index.html")
-    (DIST_GAS / "Admin.html").write_text(admin_bundled, encoding="utf-8")
+    (DIST_GAS / "AdminView.html").write_text(admin_bundled, encoding="utf-8")
 
     print("=== Build Google Apps Script concluído com sucesso ===")
     print(f"Destino: {DIST_GAS}")
     print(f"Módulos Backend ({len(copied_gs)}): {', '.join(copied_gs)}")
-    print("Vistas HTML compiladas: Index.html, Admin.html")
+    print("Vistas HTML compiladas: IndexView.html, AdminView.html")
 
 
 if __name__ == "__main__":

@@ -1,29 +1,45 @@
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="pt" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="robots" content="noindex, nofollow">
-  <title>Painel do Administrador — Formação Teológica IADEMO</title>
+  <meta name="description" content="Portal Oficial de Inscrições — Cursos de Formação em Teologia da IADEMO.">
+  <title>Formação Teológica — IADEMO | Inscrições Online</title>
 
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
+  <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
-            navy: { 950: '#091b2d', 900: '#0f2942', 800: '#163a5f' },
-            gold: { 600: '#a9821c', 500: '#c59b27', 100: '#fef9c3', 50: '#fefce8' }
+            navy: {
+              950: '#091b2d',
+              900: '#0f2942',
+              800: '#163a5f',
+              700: '#1e4b7a'
+            },
+            gold: {
+              600: '#a9821c',
+              500: '#c59b27',
+              400: '#d8b13c',
+              100: '#fef9c3',
+              50: '#fefce8'
+            }
           }
         }
       }
     };
   </script>
+
+  <!-- jsPDF via CDN -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
   <style>
 /* Estilos Institucionais IADEMO — Formação Teológica */
 :root {
@@ -122,414 +138,526 @@ a:focus-visible {
 
 </style>
 </head>
-<body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col">
+<body class="antialiased text-slate-800 selection:bg-gold-100 selection:text-navy-900">
 
-  <!-- ECRÃ DE AUTENTICAÇÃO DO ADMINISTRADOR -->
-  <div id="adminLoginScreen" class="min-h-screen flex items-center justify-center p-4 hero-gradient">
-    <div class="w-full max-w-md bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
-      <div class="bg-navy-900 px-6 py-6 text-center border-b-4 border-gold-500 space-y-2">
-        <div class="bg-white rounded-xl p-2 w-16 h-16 mx-auto flex items-center justify-center">
-          <img id="loginLogo" src="./assets/logo.png" alt="IADEMO" class="max-h-12 w-auto object-contain">
-        </div>
-        <h1 class="font-institutional text-xl font-bold text-white">Secretaria & Administração</h1>
-        <p class="text-xs text-slate-300">Departamento de Formação Teológica — IADEMO</p>
+  <!-- CABEÇALHO INSTITUCIONAL -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <a href="#topo" class="flex items-center gap-3.5 min-w-0">
+          <img id="headerLogo" src="./assets/logo.png" alt="Logotipo IADEMO" class="h-14 w-auto object-contain rounded bg-white p-0.5 border border-slate-100 shrink-0">
+          <div class="min-w-0">
+            <p id="headerChurchName" class="text-sm sm:text-base font-bold text-navy-900 truncate">IADEMO — Igreja Assembleia de Deus em Moçambique</p>
+            <p id="headerDeptName" class="text-xs sm:text-sm font-medium text-gold-600 truncate">Departamento de Formação Teológica</p>
+          </div>
+        </a>
+
+        <!-- Navegação Desktop -->
+        <nav aria-label="Navegação Principal" class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-700">
+          <a href="#apresentacao" class="hover:text-navy-900 transition-colors">Apresentação</a>
+          <a href="#cursos" class="hover:text-navy-900 transition-colors">Cursos</a>
+          <a href="#horarios-info" class="hover:text-navy-900 transition-colors">Horários</a>
+          <a href="#faq" class="hover:text-navy-900 transition-colors">Perguntas</a>
+          <a href="#contactos" class="hover:text-navy-900 transition-colors">Contactos</a>
+          <a href="#inscricao" class="inline-flex items-center justify-center px-4 py-2.5 rounded-lg bg-navy-900 text-white font-semibold hover:bg-navy-800 transition-colors shadow-sm">
+            Inscrever-me
+          </a>
+        </nav>
+
+        <!-- Botão Mobile -->
+        <button id="mobileMenuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Abrir menu de navegação" class="md:hidden p-2.5 rounded-lg text-navy-900 hover:bg-slate-100">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
       </div>
+    </div>
 
-      <form id="adminLoginForm" class="p-6 sm:p-8 space-y-5">
-        <div id="loginAlert" role="alert" class="hidden rounded-xl bg-red-50 border border-red-200 p-3.5 text-xs font-medium text-red-700"></div>
+    <!-- Menu Mobile -->
+    <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-slate-200 px-4 pt-3 pb-5 space-y-2">
+      <a href="#apresentacao" class="block py-2 px-3 rounded-lg text-slate-700 font-medium hover:bg-slate-50">Apresentação</a>
+      <a href="#cursos" class="block py-2 px-3 rounded-lg text-slate-700 font-medium hover:bg-slate-50">Cursos Disponíveis</a>
+      <a href="#horarios-info" class="block py-2 px-3 rounded-lg text-slate-700 font-medium hover:bg-slate-50">Horários</a>
+      <a href="#faq" class="block py-2 px-3 rounded-lg text-slate-700 font-medium hover:bg-slate-50">Perguntas Frequentes</a>
+      <a href="#contactos" class="block py-2 px-3 rounded-lg text-slate-700 font-medium hover:bg-slate-50">Contactos</a>
+      <a href="#inscricao" class="block text-center py-3 px-4 mt-2 rounded-lg bg-gold-500 text-navy-950 font-bold hover:bg-gold-400">
+        INSCREVER-ME AGORA
+      </a>
+    </div>
+  </header>
 
-        <div>
-          <label for="adminPinInput" class="block text-sm font-semibold text-slate-800 mb-1.5">
-            Chave / PIN de Administração
-          </label>
-          <input type="password" id="adminPinInput" required autocomplete="current-password"
-            placeholder="Introduza o PIN da Secretaria"
-            class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white text-slate-900 text-base">
-          <p class="mt-1.5 text-xs text-slate-500">
-            Acesso restrito a pessoal autorizado pela Direcção de Formação Teológica.
+  <main id="topo">
+    <!-- HERO SECTION -->
+    <section class="hero-gradient text-white py-16 sm:py-24 relative overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="grid lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-8 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-gold-100 text-xs sm:text-sm font-semibold tracking-wide">
+              <span id="heroStatusDot" class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+              <span id="heroCycleBadge">Inscrições Abertas • Ciclo Formativo <span id="heroYear">2026</span></span>
+            </div>
+
+            <h1 class="font-institutional text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-tight">
+              FORMAÇÃO TEOLÓGICA
+            </h1>
+
+            <p id="heroSubtitle" class="text-base sm:text-xl text-slate-200 max-w-2xl leading-relaxed">
+              Cresça no conhecimento da Palavra de Deus, fortaleça a sua fé e prepare-se para servir melhor na obra do Senhor.
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-4 pt-2">
+              <a href="#inscricao" class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl bg-gold-500 text-navy-950 font-extrabold text-base hover:bg-gold-400 transition-all shadow-lg">
+                <span>INSCREVER-ME AGORA</span>
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                </svg>
+              </a>
+              <a href="#cursos" class="inline-flex items-center justify-center px-6 py-4 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-base border border-white/25 transition-all">
+                Consultar Cursos Disponíveis
+              </a>
+            </div>
+          </div>
+
+          <!-- Cartão Institucional Lateral -->
+          <div class="lg:col-span-4">
+            <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-6 sm:p-7 space-y-4 shadow-2xl">
+              <div class="flex items-center gap-4">
+                <div class="bg-white rounded-xl p-2 shrink-0">
+                  <img id="heroCardLogo" src="./assets/logo.png" alt="Símbolo IADEMO" class="h-16 w-auto object-contain">
+                </div>
+                <div>
+                  <p class="text-xs uppercase tracking-wider text-gold-100 font-semibold">Ensino Bíblico Estruturado</p>
+                  <p class="font-institutional text-lg font-bold text-white">IADEMO</p>
+                  <p class="text-xs text-slate-200">Comprovativo Oficial Imediato em PDF</p>
+                </div>
+              </div>
+              <hr class="border-white/15">
+              <ul class="space-y-2.5 text-sm text-slate-100">
+                <li class="flex items-start gap-2.5">
+                  <span class="text-gold-400 font-bold">✓</span>
+                  <span>Inscrição rápida em computador ou smartphone</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-gold-400 font-bold">✓</span>
+                  <span>Turmas a meio da semana ou aos sábados</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-gold-400 font-bold">✓</span>
+                  <span>Recibo PDF imediato com código único oficial</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. APRESENTAÇÃO DA FORMAÇÃO -->
+    <section id="apresentacao" class="py-16 sm:py-20 bg-white border-b border-slate-200/70">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-5">
+        <p class="text-xs font-bold uppercase tracking-widest text-gold-600">Vocação, Doutrina e Serviço</p>
+        <h2 class="font-institutional text-2xl sm:text-4xl font-bold text-navy-900">
+          Preparação Bíblica Sólida para Toda a Igreja
+        </h2>
+        <div class="gold-divider mx-auto"></div>
+        <p class="text-slate-600 text-base sm:text-lg leading-relaxed max-w-3xl mx-auto">
+          O programa de <strong>Formação Teológica da IADEMO</strong> foi concebido para edificar membros, jovens, catecúmenos, ensinadores e obreiros através do estudo sistemático, fiel e prático das Sagradas Escrituras, promovendo maturidade espiritual e excelência no serviço cristão.
+        </p>
+      </div>
+    </section>
+
+    <!-- 2. CURSOS DISPONÍVEIS -->
+    <section id="cursos" class="py-16 sm:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-12 space-y-3">
+          <p class="text-xs font-bold uppercase tracking-widest text-gold-600">Plano Curricular</p>
+          <h2 class="font-institutional text-2xl sm:text-4xl font-bold text-navy-900">Cursos Disponíveis</h2>
+          <div class="gold-divider mx-auto"></div>
+          <p class="text-slate-600 text-sm sm:text-base">
+            Consulte as disciplinas abertas neste ciclo e clique em <strong>Inscrever neste curso</strong> para preencher o formulário.
           </p>
         </div>
 
-        <button id="loginSubmitBtn" type="submit"
-          class="w-full py-3.5 px-5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-bold text-sm shadow transition-colors">
-          Entrar no Painel Administrativo
-        </button>
-
-        <div class="text-center pt-2 border-t border-slate-100">
-          <a id="backToPublicLink" href="../" class="text-xs font-semibold text-slate-600 hover:text-navy-900">
-            ← Voltar à Página Pública de Inscrições
-          </a>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- PAINEL PRINCIPAL DO ADMINISTRADOR -->
-  <div id="adminDashboardWrap" class="hidden flex-1 flex flex-col">
-    <!-- Barra Superior -->
-    <header class="bg-navy-900 text-white border-b-4 border-gold-500 shadow">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-4">
-        <div class="flex items-center gap-3">
-          <img id="dashLogo" src="./assets/logo.png" alt="IADEMO" class="h-11 w-auto bg-white rounded p-0.5">
-          <div>
-            <h1 class="font-bold text-base sm:text-lg leading-tight">Painel de Gestão — Formação Teológica</h1>
-            <p id="adminIdentityBadge" class="text-xs text-gold-400 font-medium">IADEMO • Sessão Autorizada</p>
-          </div>
-        </div>
-
-        <div class="flex items-center gap-2.5">
-          <button id="refreshDataBtn" type="button" class="px-3.5 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold transition-colors">
-            ↻ Actualizar Dados
-          </button>
-          <a id="openPublicPortalBtn" href="../" target="_blank" class="px-3.5 py-2 rounded-lg bg-gold-500 hover:bg-gold-600 text-navy-950 text-xs font-bold transition-colors">
-            Ver Página Pública ↗
-          </a>
-          <button id="logoutBtn" type="button" class="px-3.5 py-2 rounded-lg bg-red-600/80 hover:bg-red-600 text-white text-xs font-semibold transition-colors">
-            Sair
-          </button>
+        <div id="coursesGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Renderizado dinamicamente via JS -->
         </div>
       </div>
+    </section>
 
-      <!-- Abas -->
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex gap-1 overflow-x-auto pt-1">
-        <button type="button" data-tab="tab-inscricoes" class="admin-tab-btn px-4 py-2.5 rounded-t-lg bg-slate-100 text-navy-900 font-bold text-xs sm:text-sm">
-          Inscrições & Pautas
-        </button>
-        <button type="button" data-tab="tab-configuracoes" class="admin-tab-btn px-4 py-2.5 rounded-t-lg text-slate-200 hover:bg-white/10 font-semibold text-xs sm:text-sm">
-          Configurações do Ciclo
-        </button>
-        <button type="button" data-tab="tab-logs" class="admin-tab-btn px-4 py-2.5 rounded-t-lg text-slate-200 hover:bg-white/10 font-semibold text-xs sm:text-sm">
-          Logs, Base de Dados & Drive
-        </button>
+    <!-- 3. BENEFÍCIOS DA FORMAÇÃO -->
+    <section id="beneficios" class="py-16 sm:py-20 bg-navy-900 text-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-12 space-y-3">
+          <p class="text-xs font-bold uppercase tracking-widest text-gold-400">Porquê Estudar Connosco</p>
+          <h2 class="font-institutional text-2xl sm:text-4xl font-bold">Benefícios da Formação</h2>
+          <div class="gold-divider mx-auto"></div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <article class="bg-white/5 border border-white/10 rounded-2xl p-6 space-y-3">
+            <div class="w-11 h-11 rounded-xl bg-gold-500/20 text-gold-400 flex items-center justify-center font-bold text-lg">01</div>
+            <h3 class="font-bold text-lg text-white">Fundamento Bíblico Fiel</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">Estudo aprofundado e contextualizado do Antigo e do Novo Testamento com fidelidade doutrinária.</p>
+          </article>
+          <article class="bg-white/5 border border-white/10 rounded-2xl p-6 space-y-3">
+            <div class="w-11 h-11 rounded-xl bg-gold-500/20 text-gold-400 flex items-center justify-center font-bold text-lg">02</div>
+            <h3 class="font-bold text-lg text-white">Capacitação Ministerial</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">Ferramentas práticas para pregação, ensino na Escola Dominical, liderança e acompanhamento pastoral.</p>
+          </article>
+          <article class="bg-white/5 border border-white/10 rounded-2xl p-6 space-y-3">
+            <div class="w-11 h-11 rounded-xl bg-gold-500/20 text-gold-400 flex items-center justify-center font-bold text-lg">03</div>
+            <h3 class="font-bold text-lg text-white">Horários Flexíveis</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">Duas opções pensadas para estudantes e trabalhadores: pós-laboral durante a semana ou sábados de manhã.</p>
+          </article>
+          <article class="bg-white/5 border border-white/10 rounded-2xl p-6 space-y-3">
+            <div class="w-11 h-11 rounded-xl bg-gold-500/20 text-gold-400 flex items-center justify-center font-bold text-lg">04</div>
+            <h3 class="font-bold text-lg text-white">Acompanhamento Próximo</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">Corpo docente dedicado do Departamento de Formação Teológica da IADEMO e material estruturado.</p>
+          </article>
+        </div>
       </div>
-    </header>
+    </section>
 
-    <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-1 space-y-6">
-      <!-- Feedback Toast -->
-      <div id="adminToast" role="status" aria-live="polite" class="hidden rounded-xl px-4 py-3 text-sm font-semibold shadow-sm"></div>
+    <!-- 4. HORÁRIOS -->
+    <section id="horarios-info" class="py-16 sm:py-20 bg-white border-b border-slate-200/70">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
+          <p class="text-xs font-bold uppercase tracking-widest text-gold-600">Regimes de Estudo</p>
+          <h2 class="font-institutional text-2xl sm:text-4xl font-bold text-navy-900">Horários Disponíveis</h2>
+          <div class="gold-divider mx-auto"></div>
+          <p class="text-slate-600 text-sm sm:text-base">Escolha no formulário o regime mais adequado à sua rotina semanal.</p>
+        </div>
 
-      <!-- ABA 1: INSCRIÇÕES & PAUTAS -->
-      <section id="tab-inscricoes" class="space-y-6">
-        <!-- KPIs -->
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
-          <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm">
-            <p class="text-xs font-semibold text-slate-500 uppercase">Total Inscritos</p>
-            <p id="kpiTotal" class="text-2xl font-black text-navy-900 mt-1">0</p>
-          </div>
-          <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm">
-            <p class="text-xs font-semibold text-slate-500 uppercase">Registados Hoje</p>
-            <p id="kpiHoje" class="text-2xl font-black text-blue-700 mt-1">0</p>
-          </div>
-          <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm">
-            <p class="text-xs font-semibold text-slate-500 uppercase">Inscrição Registada</p>
-            <p id="kpiRegistadas" class="text-2xl font-black text-amber-600 mt-1">0</p>
-          </div>
-          <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm">
-            <p class="text-xs font-semibold text-slate-500 uppercase">Em Análise</p>
-            <p id="kpiAnalise" class="text-2xl font-black text-indigo-600 mt-1">0</p>
-          </div>
-          <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm col-span-2 sm:col-span-1">
-            <p class="text-xs font-semibold text-slate-500 uppercase">Admitidos</p>
-            <p id="kpiAdmitidos" class="text-2xl font-black text-emerald-700 mt-1">0</p>
+        <div id="schedulesShowcase" class="grid md:grid-cols-2 gap-6">
+          <!-- Renderizado dinamicamente via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. FORMULÁRIO DE INSCRIÇÃO -->
+    <section id="inscricao" class="py-16 sm:py-24">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-10 space-y-3">
+          <p class="text-xs font-bold uppercase tracking-widest text-gold-600">Registo Oficial Online</p>
+          <h2 class="font-institutional text-2xl sm:text-4xl font-bold text-navy-900">Formulário de Inscrição</h2>
+          <div class="gold-divider mx-auto"></div>
+          <p class="text-slate-600 text-sm sm:text-base">
+            Preencha cuidadosamente os dados abaixo. Após confirmar, receberá imediatamente o seu comprovativo oficial em PDF.
+          </p>
+        </div>
+
+        <!-- AVISO QUANDO INSCRIÇÕES ESTIVEREM ENCERRADAS -->
+        <div id="closedRegistrationsCard" class="hidden bg-amber-50 border-2 border-amber-300 rounded-2xl p-8 text-center space-y-4 shadow-md">
+          <div class="w-14 h-14 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center mx-auto font-bold text-2xl">!</div>
+          <h3 class="font-institutional text-xl font-bold text-navy-900">Inscrições Encerradas no Momento</h3>
+          <p id="closedRegistrationsMessage" class="text-slate-700 text-sm sm:text-base max-w-xl mx-auto"></p>
+          <div class="pt-2">
+            <a id="closedWhatsappBtn" href="https://wa.me/258843608914" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-emerald-700 text-white font-semibold hover:bg-emerald-800 transition-colors">
+              Falar com a Secretaria no WhatsApp
+            </a>
           </div>
         </div>
 
-        <!-- Distribuição Rápida por Curso -->
-        <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm">
-          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">Resumo por Curso e Horário</h2>
-          <div id="courseBreakdownBadges" class="flex flex-wrap gap-2"></div>
-        </div>
-
-        <!-- Barra de Pesquisa, Filtros e Exportação -->
-        <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm space-y-4">
-          <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-3">
-            <div class="lg:col-span-2">
-              <label for="filterQuery" class="block text-xs font-semibold text-slate-600 mb-1">Pesquisar (ID, Nome, Telefone, Email)</label>
-              <input type="search" id="filterQuery" placeholder="Ex.: TEO-2026-0001 ou nome..."
-                class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm">
-            </div>
+        <!-- CARTÃO DO FORMULÁRIO -->
+        <div id="registrationFormCard" class="bg-white rounded-2xl shadow-xl border border-slate-200/90 overflow-hidden">
+          <div class="bg-navy-900 px-6 sm:px-8 py-5 border-b-4 border-gold-500 flex items-center justify-between">
             <div>
-              <label for="filterCurso" class="block text-xs font-semibold text-slate-600 mb-1">Curso</label>
-              <select id="filterCurso" class="w-full px-3 py-2.5 rounded-lg border border-slate-300 text-sm">
-                <option value="">Todos os cursos</option>
-              </select>
+              <h3 class="text-white font-bold text-base sm:text-lg">Ficha de Candidatura — Formação Teológica</h3>
+              <p class="text-slate-300 text-xs">Os campos assinalados com <span class="text-gold-400 font-bold">*</span> são obrigatórios.</p>
             </div>
-            <div>
-              <label for="filterHorario" class="block text-xs font-semibold text-slate-600 mb-1">Horário</label>
-              <select id="filterHorario" class="w-full px-3 py-2.5 rounded-lg border border-slate-300 text-sm">
-                <option value="">Todos os horários</option>
-              </select>
-            </div>
-            <div>
-              <label for="filterEstado" class="block text-xs font-semibold text-slate-600 mb-1">Estado</label>
-              <select id="filterEstado" class="w-full px-3 py-2.5 rounded-lg border border-slate-300 text-sm">
-                <option value="">Todos os estados</option>
-                <option value="INSCRIÇÃO REGISTADA">INSCRIÇÃO REGISTADA</option>
-                <option value="EM ANÁLISE">EM ANÁLISE</option>
-                <option value="ADMITIDO">ADMITIDO</option>
-                <option value="LISTA DE ESPERA">LISTA DE ESPERA</option>
-                <option value="CANCELADO">CANCELADO</option>
-              </select>
-            </div>
+            <span class="hidden sm:inline-block px-3 py-1 rounded-md bg-white/10 text-gold-100 text-xs font-semibold">IADEMO</span>
           </div>
 
-          <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
-            <p id="filteredCountLabel" class="text-xs font-semibold text-slate-600">A mostrar 0 inscrições</p>
-            <div class="flex items-center gap-2">
-              <button id="clearFiltersBtn" type="button" class="px-3 py-2 rounded-lg border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50">
-                Limpar Filtros
-              </button>
-              <button id="exportCsvBtn" type="button" class="px-4 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow-sm">
-                ⬇ Exportar Pauta CSV (Excel)
-              </button>
-            </div>
-          </div>
-        </div>
+          <form id="registrationForm" novalidate class="p-6 sm:p-8 space-y-8">
+            <!-- Alerta Geral de Erro -->
+            <div id="formGlobalAlert" role="alert" aria-live="polite" class="hidden rounded-xl bg-red-50 border border-red-200 p-4 text-sm text-red-800 font-medium"></div>
 
-        <!-- Tabela de Inscrições -->
-        <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
-          <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse text-sm">
-              <thead class="bg-slate-50 border-b border-slate-200 text-xs uppercase text-slate-600 font-bold">
-                <tr>
-                  <th class="py-3.5 px-4">ID / Data</th>
-                  <th class="py-3.5 px-4">Candidato(a)</th>
-                  <th class="py-3.5 px-4">Curso & Horário</th>
-                  <th class="py-3.5 px-4">Contactos</th>
-                  <th class="py-3.5 px-4">Estado</th>
-                  <th class="py-3.5 px-4 text-right">Acções</th>
-                </tr>
-              </thead>
-              <tbody id="registrationsTableBody" class="divide-y divide-slate-100">
-                <!-- Preenchido via JS -->
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- ABA 2: CONFIGURAÇÕES DO CICLO (CONFIGURACOES) -->
-      <section id="tab-configuracoes" class="hidden space-y-6">
-        <form id="settingsForm" class="bg-white rounded-xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6">
-          <div class="border-b border-slate-200 pb-4 flex flex-wrap items-center justify-between gap-4">
-            <div>
-              <h2 class="font-institutional text-xl font-bold text-navy-900">Configurações Dinâmicas da Plataforma</h2>
-              <p class="text-xs text-slate-500 mt-1">Altere cursos, horários, estado das inscrições e identidade de envio sem tocar no código.</p>
-            </div>
-            <button type="submit" id="saveSettingsBtn" class="px-5 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-bold text-sm shadow">
-              Guardar Configurações
-            </button>
-          </div>
-
-          <div class="grid md:grid-cols-2 gap-6">
-            <div>
-              <label for="cfgInscricoesAbertas" class="block text-sm font-semibold text-slate-800 mb-1">Estado das Inscrições Públicas</label>
-              <select id="cfgInscricoesAbertas" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm font-semibold">
-                <option value="SIM">ABERTAS (Aceitar novas inscrições)</option>
-                <option value="NAO">ENCERRADAS (Bloquear formulário público)</option>
-              </select>
+            <!-- Honeypot invisível anti-spam -->
+            <div class="hp-trap" aria-hidden="true">
+              <label for="website_url">Não preencher este campo</label>
+              <input type="text" id="website_url" name="website_url" tabindex="-1" autocomplete="off">
             </div>
 
-            <div>
-              <label for="cfgAnoReferencia" class="block text-sm font-semibold text-slate-800 mb-1">Ano de Referência (ID TEO-AAAA-NNNN)</label>
-              <input type="number" id="cfgAnoReferencia" min="2025" max="2099" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm">
-            </div>
+            <!-- SECÇÃO 6.1 — DADOS PESSOAIS -->
+            <fieldset class="space-y-5">
+              <legend class="text-base sm:text-lg font-bold text-navy-900 flex items-center gap-2.5 pb-2 border-b border-slate-200 w-full">
+                <span class="w-7 h-7 rounded-full bg-navy-900 text-gold-400 text-xs font-extrabold inline-flex items-center justify-center">1</span>
+                <span>Dados Pessoais</span>
+              </legend>
 
-            <div>
-              <label for="cfgDataInicio" class="block text-sm font-semibold text-slate-800 mb-1">Data de Abertura Automática (Opcional)</label>
-              <input type="date" id="cfgDataInicio" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm">
-            </div>
-
-            <div>
-              <label for="cfgDataFim" class="block text-sm font-semibold text-slate-800 mb-1">Data de Encerramento Automático (Opcional)</label>
-              <input type="date" id="cfgDataFim" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm">
-            </div>
-
-            <div>
-              <label for="cfgNomeIgreja" class="block text-sm font-semibold text-slate-800 mb-1">Nome Oficial da Igreja</label>
-              <input type="text" id="cfgNomeIgreja" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm">
-            </div>
-
-            <div>
-              <label for="cfgNomeDepartamento" class="block text-sm font-semibold text-slate-800 mb-1">Nome do Departamento</label>
-              <input type="text" id="cfgNomeDepartamento" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm">
-            </div>
-
-            <div>
-              <label for="cfgWhatsappSecretaria" class="block text-sm font-semibold text-slate-800 mb-1">WhatsApp Oficial da Secretaria (+258)</label>
-              <input type="text" id="cfgWhatsappSecretaria" placeholder="+258843608914" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm">
-            </div>
-
-            <div>
-              <label for="cfgEmailPublico" class="block text-sm font-semibold text-slate-800 mb-1">Email Institucional Público (deixar vazio se não existir)</label>
-              <input type="email" id="cfgEmailPublico" placeholder="Ex.: inscricoes@iademo.org (nunca colocar email pessoal)" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm">
-            </div>
-          </div>
-
-          <!-- Secção Especial: Privacidade do Email de Envio -->
-          <div class="rounded-xl bg-amber-50 border border-amber-200 p-5 space-y-4">
-            <div>
-              <h3 class="font-bold text-sm text-navy-900">Privacidade no Envio de Emails Automáticos (Gmail)</h3>
-              <p class="text-xs text-slate-700 mt-1">
-                A página pública e os PDFs <strong>nunca</strong> mostram o email técnico da conta Google. Para que nem o cabeçalho técnico do cliente de email mostre a conta proprietária, adicione um endereço/alias institucional em <em>Gmail → Definições → Contas → Enviar correio como</em> e seleccione-o abaixo.
-              </p>
-            </div>
-            <div class="grid md:grid-cols-3 gap-4">
+              <!-- Nome Completo -->
               <div>
-                <label for="cfgEmailActivo" class="block text-xs font-bold text-slate-700 mb-1">Modo de Envio de Email</label>
-                <select id="cfgEmailActivo" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm">
-                  <option value="SIM">ACTIVO (Enviar automaticamente)</option>
-                  <option value="SOMENTE_COM_ALIAS">ENVIAR APENAS SE ALIAS ESTIVER ACTIVO</option>
-                  <option value="PAUSADO">PAUSADO (Guardar para envio posterior)</option>
+                <label for="nomeCompleto" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                  Nome Completo <span class="text-red-600">*</span>
+                </label>
+                <input type="text" id="nomeCompleto" name="nomeCompleto" required maxlength="120" autocomplete="name"
+                  placeholder="Ex.: João Mateus Mondlane"
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/50 focus:bg-white text-slate-900 text-base transition-colors">
+                <p id="err-nomeCompleto" aria-live="polite" class="mt-1.5 text-xs font-medium text-red-600 hidden"></p>
+              </div>
+
+              <!-- Sexo & Idade -->
+              <div class="grid sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="sexo" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                    Sexo <span class="text-red-600">*</span>
+                  </label>
+                  <select id="sexo" name="sexo" required
+                    class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/50 focus:bg-white text-slate-900 text-base transition-colors">
+                    <option value="">Seleccione...</option>
+                    <option value="Masculino">Masculino</option>
+                    <option value="Feminino">Feminino</option>
+                  </select>
+                  <p id="err-sexo" aria-live="polite" class="mt-1.5 text-xs font-medium text-red-600 hidden"></p>
+                </div>
+
+                <div>
+                  <label for="idade" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                    Idade (12 a 99 anos) <span class="text-red-600">*</span>
+                  </label>
+                  <input type="number" id="idade" name="idade" min="12" max="99" inputmode="numeric" required
+                    placeholder="Ex.: 24"
+                    class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/50 focus:bg-white text-slate-900 text-base transition-colors">
+                  <p id="err-idade" aria-live="polite" class="mt-1.5 text-xs font-medium text-red-600 hidden"></p>
+                </div>
+              </div>
+
+              <!-- Classe / Nível -->
+              <div>
+                <label for="classe" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                  Classe / Nível Académico ou Eclesiástico <span class="text-red-600">*</span>
+                </label>
+                <select id="classe" name="classe" required
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/50 focus:bg-white text-slate-900 text-base transition-colors">
+                  <option value="">Seleccione o seu nível...</option>
                 </select>
+                <p id="err-classe" aria-live="polite" class="mt-1.5 text-xs font-medium text-red-600 hidden"></p>
+              </div>
+
+              <!-- Nota da Regra de Contacto -->
+              <div class="rounded-xl bg-slate-50 border border-slate-200 px-4 py-3 text-xs text-slate-600">
+                <strong>Contacto do Candidato:</strong> Preencha pelo menos <strong>Telefone</strong> ou <strong>Email</strong> (recomendamos preencher ambos para receber confirmação também por correio electrónico).
+              </div>
+
+              <!-- Telefone (+258) & Email -->
+              <div class="grid sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="telefone" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                    Número de Telefone (Moçambique)
+                  </label>
+                  <div class="flex rounded-xl shadow-sm">
+                    <span class="inline-flex items-center px-3.5 rounded-l-xl border border-r-0 border-slate-300 bg-slate-100 text-slate-700 font-semibold text-sm select-none">
+                      +258
+                    </span>
+                    <input type="tel" id="telefone" name="telefone" inputmode="tel" autocomplete="tel"
+                      placeholder="84 123 4567"
+                      class="w-full px-3.5 py-3 rounded-r-xl border border-slate-300 bg-slate-50/50 focus:bg-white text-slate-900 text-base transition-colors">
+                  </div>
+                  <p class="mt-1 text-[11px] text-slate-500">Operadoras aceites: 82, 83, 84, 85, 86 ou 87 (9 dígitos).</p>
+                  <p id="err-telefone" aria-live="polite" class="mt-1 text-xs font-medium text-red-600 hidden"></p>
+                </div>
+
+                <div>
+                  <label for="email" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                    Endereço de Email <span class="text-slate-400 font-normal">(opcional)</span>
+                  </label>
+                  <input type="email" id="email" name="email" autocomplete="email"
+                    placeholder="exemplo@dominio.com"
+                    class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/50 focus:bg-white text-slate-900 text-base transition-colors">
+                  <p class="mt-1 text-[11px] text-slate-500">Se preenchido, enviaremos cópia do comprovativo por email.</p>
+                  <p id="err-email" aria-live="polite" class="mt-1 text-xs font-medium text-red-600 hidden"></p>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- SECÇÃO 6.2 — DADOS DA FORMAÇÃO -->
+            <fieldset class="space-y-5 pt-2">
+              <legend class="text-base sm:text-lg font-bold text-navy-900 flex items-center gap-2.5 pb-2 border-b border-slate-200 w-full">
+                <span class="w-7 h-7 rounded-full bg-navy-900 text-gold-400 text-xs font-extrabold inline-flex items-center justify-center">2</span>
+                <span>Dados da Formação</span>
+              </legend>
+
+              <!-- Curso Pretendido -->
+              <div>
+                <label for="curso" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                  Curso Pretendido <span class="text-red-600">*</span>
+                </label>
+                <select id="curso" name="curso" required
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/50 focus:bg-white text-slate-900 text-base transition-colors">
+                  <option value="">Seleccione o curso...</option>
+                </select>
+                <p id="err-curso" aria-live="polite" class="mt-1.5 text-xs font-medium text-red-600 hidden"></p>
+              </div>
+
+              <!-- Horário (Cards Seleccionáveis) -->
+              <div>
+                <span class="block text-sm font-semibold text-slate-800 mb-2">
+                  Escolha o Horário <span class="text-red-600">*</span>
+                </span>
+                <input type="hidden" id="horario" name="horario" value="">
+                <div id="scheduleCardsContainer" role="radiogroup" aria-label="Escolha o horário" class="grid sm:grid-cols-2 gap-4">
+                  <!-- Cards gerados dinamicamente -->
+                </div>
+                <p id="err-horario" aria-live="polite" class="mt-1.5 text-xs font-medium text-red-600 hidden"></p>
+              </div>
+
+              <!-- Consentimento de Privacidade -->
+              <div class="pt-2">
+                <label for="consentimento" class="flex items-start gap-3 p-4 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer hover:bg-slate-100/70 transition-colors">
+                  <input type="checkbox" id="consentimento" name="consentimento" class="mt-1 h-5 w-5 rounded border-slate-300 text-navy-900 focus:ring-gold-500">
+                  <span class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                    Autorizo o tratamento dos meus dados pessoais exclusivamente pelo <strong>Departamento de Formação Teológica da IADEMO</strong> para efeitos de inscrição académica, emissão de comprovativo e comunicações institucionais sobre as aulas. <span class="text-red-600 font-bold">*</span>
+                  </span>
+                </label>
+                <p id="err-consentimento" aria-live="polite" class="mt-1.5 text-xs font-medium text-red-600 hidden"></p>
+              </div>
+            </fieldset>
+
+            <!-- Botão Submeter -->
+            <div class="pt-2">
+              <button id="submitBtn" type="submit"
+                class="w-full py-4 px-6 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-extrabold text-base sm:text-lg shadow-lg transition-all flex items-center justify-center gap-3 disabled:opacity-60 disabled:cursor-not-allowed">
+                <span id="submitBtnSpinner" class="hidden w-5 h-5 border-2 border-white border-t-transparent rounded-full spinner"></span>
+                <span id="submitBtnText">CONFIRMAR INSCRIÇÃO</span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- ECRÃ DE SUCESSO PÓS-INSCRIÇÃO -->
+        <div id="successCard" class="hidden bg-white rounded-2xl shadow-2xl border-2 border-emerald-500/40 overflow-hidden">
+          <div class="bg-emerald-700 text-white px-6 sm:px-8 py-6 text-center space-y-2">
+            <div class="w-14 h-14 rounded-full bg-white/20 flex items-center justify-center mx-auto text-2xl font-bold">✓</div>
+            <p class="text-xs uppercase tracking-widest text-emerald-100 font-semibold">Estado Oficial: INSCRIÇÃO REGISTADA</p>
+            <h3 class="font-institutional text-2xl sm:text-3xl font-bold">Inscrição Registada com Sucesso!</h3>
+          </div>
+
+          <div class="p-6 sm:p-8 space-y-6">
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 text-center space-y-1">
+              <p class="text-xs uppercase tracking-wider text-slate-500 font-semibold">Número Oficial de Inscrição</p>
+              <p id="resIdInscricao" class="text-2xl sm:text-3xl font-black text-navy-900 tracking-wide">TEO-2026-0001</p>
+              <p id="resDataHora" class="text-xs text-slate-500"></p>
+            </div>
+
+            <dl class="grid sm:grid-cols-2 gap-4 text-sm bg-white border border-slate-200 rounded-xl p-5">
+              <div>
+                <dt class="text-xs text-slate-500 font-semibold">Candidato(a)</dt>
+                <dd id="resNome" class="font-bold text-slate-900 mt-0.5"></dd>
               </div>
               <div>
-                <label for="cfgNomeRemetente" class="block text-xs font-bold text-slate-700 mb-1">Nome Apresentado como Remetente</label>
-                <input type="text" id="cfgNomeRemetente" placeholder="IADEMO | Formação Teológica" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm">
+                <dt class="text-xs text-slate-500 font-semibold">Contacto Registado</dt>
+                <dd id="resContacto" class="font-medium text-slate-800 mt-0.5"></dd>
               </div>
               <div>
-                <label for="cfgSendAsAlias" class="block text-xs font-bold text-slate-700 mb-1">Alias Verificado no Gmail (Send As)</label>
-                <input type="email" id="cfgSendAsAlias" placeholder="Ex.: formacao.iademo@gmail.com" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm">
-                <p id="detectedAliasesHint" class="text-[11px] text-slate-600 mt-1"></p>
+                <dt class="text-xs text-slate-500 font-semibold">Curso Seleccionado</dt>
+                <dd id="resCurso" class="font-bold text-navy-900 mt-0.5"></dd>
               </div>
-            </div>
-          </div>
+              <div>
+                <dt class="text-xs text-slate-500 font-semibold">Horário</dt>
+                <dd id="resHorario" class="font-medium text-slate-800 mt-0.5"></dd>
+              </div>
+            </dl>
 
-          <!-- Listas Configuráveis -->
-          <div class="grid md:grid-cols-3 gap-5">
-            <div>
-              <label for="cfgCursos" class="block text-sm font-semibold text-slate-800 mb-1">Cursos Disponíveis (1 por linha)</label>
-              <textarea id="cfgCursos" rows="7" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm font-mono"></textarea>
-            </div>
-            <div>
-              <label for="cfgClasses" class="block text-sm font-semibold text-slate-800 mb-1">Classes / Níveis (1 por linha)</label>
-              <textarea id="cfgClasses" rows="7" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm font-mono"></textarea>
-            </div>
-            <div>
-              <label for="cfgHorarios" class="block text-sm font-semibold text-slate-800 mb-1">Horários Disponíveis (1 por linha)</label>
-              <textarea id="cfgHorarios" rows="7" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm font-mono"></textarea>
-            </div>
-          </div>
+            <div id="resEmailNotice" class="rounded-xl bg-blue-50 border border-blue-200 px-4 py-3 text-xs sm:text-sm text-blue-900"></div>
 
-          <div>
-            <label for="cfgMensagemEncerramento" class="block text-sm font-semibold text-slate-800 mb-1">Mensagem de Inscrições Encerradas</label>
-            <textarea id="cfgMensagemEncerramento" rows="2" class="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm"></textarea>
-          </div>
-        </form>
-      </section>
+            <!-- Botões de Comprovativo PDF & WhatsApp -->
+            <div class="grid sm:grid-cols-2 gap-3.5 no-print">
+              <button id="downloadPdfAgainBtn" type="button"
+                class="inline-flex items-center justify-center gap-2 py-3.5 px-5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-bold text-sm shadow transition-colors">
+                <span>⬇ Descarregar Comprovativo (PDF)</span>
+              </button>
 
-      <!-- ABA 3: LOGS, BASE DE DADOS & GOOGLE DRIVE -->
-      <section id="tab-logs" class="hidden space-y-6">
-        <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-6 space-y-4">
-          <h2 class="font-institutional text-lg font-bold text-navy-900">Recursos Privados Google Workspace (Acesso Exclusivo Admin)</h2>
-          <p class="text-xs sm:text-sm text-slate-600">
-            Estes links são privados e requerem sessão iniciada na conta proprietária autorizada.
-          </p>
-          <div class="flex flex-wrap gap-3">
-            <a id="privateSheetLink" href="#" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold">
-              Abrir Google Sheet (BD_FORMACAO_TEOLOGICA) ↗
-            </a>
-            <a id="privateDriveLink" href="#" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold">
-              Abrir Pasta Privada de PDFs no Google Drive ↗
-            </a>
+              <button id="printReceiptBtn" type="button"
+                class="inline-flex items-center justify-center gap-2 py-3.5 px-5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm border border-slate-300 transition-colors">
+                <span>🖨 Imprimir Comprovativo</span>
+              </button>
+
+              <a id="sendWhatsappConfirmBtn" href="#" target="_blank" rel="noopener noreferrer"
+                class="sm:col-span-2 inline-flex items-center justify-center gap-2 py-3.5 px-5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm shadow transition-colors">
+                <span>Enviar Confirmação para o WhatsApp da Secretaria (+258 84 360 8914)</span>
+              </a>
+            </div>
+
+            <div class="rounded-xl bg-amber-50 border border-amber-200 p-4 text-xs text-amber-950 space-y-1">
+              <p class="font-bold">Nota da Secretaria:</p>
+              <p>Aguarde informações adicionais da secretaria sobre o início das aulas. Apresente este comprovativo na secretaria da Igreja sempre que solicitado.</p>
+            </div>
+
+            <div class="text-center pt-2 no-print">
+              <button id="newRegistrationBtn" type="button" class="text-sm font-semibold text-navy-800 hover:underline">
+                Realizar outra inscrição
+              </button>
+            </div>
           </div>
         </div>
-
-        <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
-          <div class="px-6 py-4 border-b border-slate-200">
-            <h3 class="font-bold text-navy-900 text-sm">Últimos Registos Técnicos e Auditoria</h3>
-          </div>
-          <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse text-xs">
-              <thead class="bg-slate-50 border-b border-slate-200 uppercase text-slate-500 font-bold">
-                <tr>
-                  <th class="py-3 px-4">Data / Hora</th>
-                  <th class="py-3 px-4">Operação</th>
-                  <th class="py-3 px-4">Alvo / ID</th>
-                  <th class="py-3 px-4">Resultado / Detalhes</th>
-                </tr>
-              </thead>
-              <tbody id="logsTableBody" class="divide-y divide-slate-100"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-    </main>
-  </div>
-
-  <!-- MODAL DE GESTÃO INDIVIDUAL DO CANDIDATO -->
-  <div id="candidateModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[92vh] overflow-y-auto border border-slate-200">
-      <div class="bg-navy-900 text-white px-6 py-4 flex items-center justify-between border-b-4 border-gold-500">
-        <div>
-          <p class="text-xs text-gold-400 font-bold uppercase">Ficha de Gestão da Secretaria</p>
-          <h3 id="modalCandidateTitle" class="font-bold text-lg">TEO-2026-0001</h3>
-        </div>
-        <button id="closeModalBtn" type="button" class="text-slate-300 hover:text-white text-2xl leading-none">&times;</button>
       </div>
+    </section>
 
-      <div class="p-6 space-y-5">
-        <div id="modalCandidateDetails" class="grid sm:grid-cols-2 gap-3 text-sm bg-slate-50 rounded-xl p-4 border border-slate-200"></div>
-
-        <!-- Actualização de Estado e Observações -->
-        <div class="space-y-3">
-          <label for="modalStatusSelect" class="block text-sm font-bold text-navy-900">Estado da Candidatura</label>
-          <select id="modalStatusSelect" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm font-semibold">
-            <option value="INSCRIÇÃO REGISTADA">INSCRIÇÃO REGISTADA</option>
-            <option value="EM ANÁLISE">EM ANÁLISE</option>
-            <option value="ADMITIDO">ADMITIDO</option>
-            <option value="LISTA DE ESPERA">LISTA DE ESPERA</option>
-            <option value="CANCELADO">CANCELADO</option>
-          </select>
-
-          <label for="modalObservacoes" class="block text-sm font-bold text-navy-900 pt-1">Observações Internas da Secretaria</label>
-          <textarea id="modalObservacoes" rows="3" placeholder="Ex.: Documentação conferida; turma de Sábado confirmada."
-            class="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm"></textarea>
-
-          <button id="saveCandidateStatusBtn" type="button" class="w-full py-3 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-bold text-sm shadow">
-            Guardar Estado e Observações
-          </button>
+    <!-- 6. PERGUNTAS FREQUENTES -->
+    <section id="faq" class="py-16 sm:py-20 bg-white border-t border-slate-200/70">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12 space-y-3">
+          <p class="text-xs font-bold uppercase tracking-widest text-gold-600">Esclarecimentos</p>
+          <h2 class="font-institutional text-2xl sm:text-4xl font-bold text-navy-900">Perguntas Frequentes</h2>
+          <div class="gold-divider mx-auto"></div>
         </div>
 
-        <!-- Acções de Comprovativo, Email e WhatsApp -->
-        <div class="pt-4 border-t border-slate-200 space-y-3">
-          <p class="text-xs font-bold uppercase text-slate-500">Comprovativo PDF, Email & WhatsApp</p>
-          <div class="flex flex-wrap gap-2.5">
-            <button id="modalDownloadPdfBtn" type="button" class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold">
-              ⬇ Gerar 2.ª Via PDF
-            </button>
-            <a id="modalDrivePdfLink" href="#" target="_blank" rel="noopener noreferrer" class="hidden px-3.5 py-2 rounded-lg bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold">
-              Abrir PDF no Google Drive ↗
+        <div id="faqContainer" class="space-y-4">
+          <!-- Renderizado dinamicamente -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. CONTACTOS INSTITUCIONAIS -->
+    <section id="contactos" class="py-16 sm:py-20 bg-slate-100 border-t border-slate-200">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-white rounded-2xl shadow-md border border-slate-200 p-6 sm:p-10 grid md:grid-cols-12 gap-8 items-center">
+          <div class="md:col-span-7 space-y-4">
+            <p class="text-xs font-bold uppercase tracking-widest text-gold-600">Atendimento ao Candidato</p>
+            <h2 class="font-institutional text-2xl sm:text-3xl font-bold text-navy-900">Contactos Institucionais</h2>
+            <p id="contactLocation" class="text-sm sm:text-base text-slate-600">
+              Secretaria do Departamento de Formação Teológica — IADEMO (Moçambique)
+            </p>
+            <p id="contactHours" class="text-sm text-slate-600">
+              <strong>Horário de Atendimento:</strong> Segunda a Sexta (08h30 – 17h00) | Sábados (08h00 – 12h00)
+            </p>
+            <p id="contactPublicEmailWrap" class="hidden text-sm text-slate-600">
+              <strong>Email Institucional:</strong> <span id="contactPublicEmail"></span>
+            </p>
+          </div>
+
+          <div class="md:col-span-5 flex flex-col gap-3">
+            <a id="contactWhatsappBtn" href="https://wa.me/258843608914" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2.5 py-4 px-6 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm sm:text-base shadow-md transition-colors text-center">
+              <span>WhatsApp Secretaria: <span id="contactWhatsappNumber">+258 84 360 8914</span></span>
             </a>
-            <button id="modalResendEmailBtn" type="button" class="px-3.5 py-2 rounded-lg bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-bold">
-              ✉ Reenviar Email de Confirmação
-            </button>
-          </div>
-
-          <!-- Mensagens Rápidas WhatsApp para o Candidato -->
-          <div id="modalWhatsappBox" class="rounded-xl bg-emerald-50 border border-emerald-200 p-4 space-y-2.5">
-            <p class="text-xs font-bold text-emerald-900">Enviar Mensagem WhatsApp ao Candidato (1-Clique):</p>
-            <div class="flex flex-wrap gap-2">
-              <a id="waTplConfirm" href="#" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold">
-                Confirmar Recepção
-              </a>
-              <a id="waTplAdmit" href="#" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold">
-                Notificar Admissão
-              </a>
-              <a id="waTplStart" href="#" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold">
-                Aviso Início das Aulas
-              </a>
-              <a id="waTplFix" href="#" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-white border border-emerald-400 text-emerald-900 hover:bg-emerald-100 text-xs font-semibold">
-                Pedir Regularização
-              </a>
-            </div>
+            <p class="text-xs text-center text-slate-500">
+              Clique para iniciar conversa directa no WhatsApp com a Secretaria.
+            </p>
           </div>
         </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 8. RODAPÉ -->
+  <footer class="bg-navy-950 text-slate-300 py-10 border-t-4 border-gold-500">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+      <div class="flex items-center gap-3">
+        <img id="footerLogo" src="./assets/logo.png" alt="IADEMO" class="h-10 w-auto bg-white rounded p-0.5">
+        <div>
+          <p id="footerChurchName" class="font-bold text-white">IADEMO — Igreja Assembleia de Deus em Moçambique</p>
+          <p class="text-slate-400">Departamento de Formação Teológica • Todos os direitos reservados</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-5">
+        <a href="#topo" class="hover:text-gold-400 transition-colors">Voltar ao topo ↑</a>
+        <a id="adminPortalLink" href="../admin/" class="text-slate-400 hover:text-gold-400 transition-colors">Área da Secretaria</a>
       </div>
     </div>
-  </div>
+  </footer>
 
-  <!-- Scripts Modulares -->
+  <!-- Camadas Modulares (Clean Architecture) -->
   <!-- Módulo: config/app.config.js -->
 <script>
 /**
@@ -541,9 +669,9 @@ a:focus-visible {
   'use strict';
 
   var DEFAULT_PUBLIC_CONFIG = {
-    // Endpoint externo opcional (usado apenas se o frontend estiver no GitHub Pages / Netlify).
-    // Em Google Apps Script usa automaticamente google.script.run; em servidor local usa /api.
-    apiEndpoint: '',
+    // Endpoint oficial do Backend Google Apps Script Web App (usado pelo GitHub Pages / Netlify).
+    // Em Google Apps Script usa automaticamente google.script.run; em localhost usa /api.
+    apiEndpoint: 'https://script.google.com/macros/s/AKfycbwBEOxP598d60WBNfUJboOiRCeF-8ODLeXpIyAFz4NCTps2EKCW564Dt5yqB_Vipvv-zw/exec',
 
     instituicao: {
       sigla: 'IADEMO',
@@ -1164,10 +1292,18 @@ a:focus-visible {
     if (typeof window !== 'undefined' && window.IADEMO_API_URL) {
       return window.IADEMO_API_URL;
     }
+    // Em servidor local de desenvolvimento (localhost / 127.0.0.1), usar /api local por omissão
+    if (
+      typeof window !== 'undefined' &&
+      window.location &&
+      (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') &&
+      !window.IADEMO_FORCE_REMOTE_API
+    ) {
+      return '/api';
+    }
     if (cfg.apiEndpoint && String(cfg.apiEndpoint).trim() !== '') {
       return String(cfg.apiEndpoint).trim();
     }
-    // Servidor local Python (scripts/dev_server.py)
     return '/api';
   }
 
@@ -1289,242 +1425,216 @@ a:focus-visible {
 })(typeof window !== 'undefined' ? window : globalThis);
 
 </script>
-  <!-- Módulo: controls/admin.controller.js -->
+  <!-- Módulo: controls/registration.controller.js -->
 <script>
 /**
- * Camada CONTROLS — Controlador da Página do Administrador
- * Gere sessão administrativa, métricas KPI, filtragem, actualização de estados,
- * reenvio de email, exportação CSV compatível com Excel e edição de CONFIGURACOES.
+ * Camada CONTROLS — Controlador de Inscrições Públicas
+ * Orquestra carregamento de configuração pública, validação, prevenção de duplo envio,
+ * submissão confirmada ao backend e disparo de PDF + WhatsApp.
  */
 (function (root) {
   'use strict';
 
-  var SESSION_STORAGE_KEY = 'iademo_admin_token_v1';
+  var DUPLICATE_STORAGE_KEY = 'iademo_recent_submissions_v1';
+  var DUPLICATE_WINDOW_MS = 5 * 60 * 1000; // 5 minutos no navegador (o servidor também valida na BD)
 
-  function getSavedToken() {
+  function computeSubmissionSignature(norm) {
+    return [
+      String(norm.nomeCompleto || '').toLowerCase(),
+      String(norm.curso || '').toLowerCase(),
+      String(norm.telefone || ''),
+      String(norm.email || '').toLowerCase()
+    ].join('|');
+  }
+
+  function hasRecentDuplicateInSession(signature) {
     try {
-      return (typeof sessionStorage !== 'undefined' && sessionStorage.getItem(SESSION_STORAGE_KEY)) || '';
+      if (typeof sessionStorage === 'undefined') return false;
+      var raw = sessionStorage.getItem(DUPLICATE_STORAGE_KEY);
+      if (!raw) return false;
+      var map = JSON.parse(raw);
+      var ts = map[signature];
+      if (!ts) return false;
+      return (Date.now() - ts) < DUPLICATE_WINDOW_MS;
     } catch (e) {
-      return '';
+      return false;
     }
   }
 
-  function saveToken(token) {
+  function recordSubmissionInSession(signature) {
     try {
-      if (typeof sessionStorage !== 'undefined') {
-        if (token) sessionStorage.setItem(SESSION_STORAGE_KEY, token);
-        else sessionStorage.removeItem(SESSION_STORAGE_KEY);
-      }
+      if (typeof sessionStorage === 'undefined') return;
+      var raw = sessionStorage.getItem(DUPLICATE_STORAGE_KEY);
+      var map = raw ? JSON.parse(raw) : {};
+      map[signature] = Date.now();
+      sessionStorage.setItem(DUPLICATE_STORAGE_KEY, JSON.stringify(map));
     } catch (e) {
-      // Ignorar
+      // Ignorar caso o navegador restrinja sessionStorage
     }
   }
 
-  function escapeCsvCell(val) {
-    var str = val === null || val === undefined ? '' : String(val);
-    // Proteger contra CSV/Excel Formula Injection ao exportar pauta
-    if (/^[=+\-@\t\r]/.test(str.trim())) {
-      str = "'" + str;
+  function mergePublicConfig(serverData) {
+    var base = root.IADEMO.Config.cloneDefaultConfig();
+    if (!serverData || typeof serverData !== 'object') return base;
+
+    if (serverData.instituicao) {
+      Object.assign(base.instituicao, serverData.instituicao);
     }
-    if (/[";\r\n]/.test(str)) {
-      return '"' + str.replace(/"/g, '""') + '"';
+    if (serverData.inscricoes) {
+      Object.assign(base.inscricoes, serverData.inscricoes);
     }
-    return str;
-  }
-
-  var AdminController = {
-    getSavedToken: getSavedToken,
-
-    logout: function () {
-      var token = getSavedToken();
-      saveToken('');
-      if (token) {
-        return root.IADEMO.ApiClient.adminRequest('logout', {}, token).catch(function () {});
-      }
-      return Promise.resolve({ ok: true });
-    },
-
-    loginWithPin: function (pin) {
-      var cleanPin = String(pin || '').trim();
-      if (!cleanPin) {
-        return Promise.resolve({ ok: false, message: 'Introduza o código/PIN de administrador.' });
-      }
-      return root.IADEMO.ApiClient.adminRequest('login', { pin: cleanPin }, '')
-        .then(function (res) {
-          if (res && res.ok && res.data && res.data.sessionToken) {
-            saveToken(res.data.sessionToken);
-          }
-          return res;
-        });
-    },
-
-    checkAutoSession: function () {
-      var token = getSavedToken();
-      return root.IADEMO.ApiClient.adminRequest('getDashboardData', {}, token)
-        .then(function (res) {
-          if (res && res.ok && res.data && res.data.sessionToken) {
-            saveToken(res.data.sessionToken);
-          }
-          return res;
-        });
-    },
-
-    fetchDashboardData: function () {
-      return root.IADEMO.ApiClient.adminRequest('getDashboardData', {}, getSavedToken());
-    },
-
-    updateRegistrationStatus: function (idInscricao, novoEstado, observacoes) {
-      return root.IADEMO.ApiClient.adminRequest(
-        'updateStatus',
-        {
-          idInscricao: idInscricao,
-          estadoInscricao: novoEstado,
-          observacoes: observacoes
-        },
-        getSavedToken()
-      );
-    },
-
-    resendConfirmationEmail: function (idInscricao) {
-      return root.IADEMO.ApiClient.adminRequest(
-        'resendEmail',
-        { idInscricao: idInscricao },
-        getSavedToken()
-      );
-    },
-
-    regenerateDrivePdf: function (idInscricao) {
-      return root.IADEMO.ApiClient.adminRequest(
-        'regeneratePdf',
-        { idInscricao: idInscricao },
-        getSavedToken()
-      );
-    },
-
-    saveSettings: function (settingsMap) {
-      return root.IADEMO.ApiClient.adminRequest(
-        'updateConfig',
-        { settings: settingsMap },
-        getSavedToken()
-      );
-    },
-
-    computeKpis: function (registrations) {
-      var list = Array.isArray(registrations) ? registrations : [];
-      var todayPrefix = new Date().toISOString().slice(0, 10);
-      var byCourse = {};
-      var bySchedule = {};
-      var byStatus = {};
-      var todayCount = 0;
-
-      list.forEach(function (r) {
-        var dt = String(r.dataInscricao || '');
-        if (dt.indexOf(todayPrefix) === 0) todayCount += 1;
-
-        var c = r.curso || 'Sem Curso';
-        byCourse[c] = (byCourse[c] || 0) + 1;
-
-        var h = r.horario || 'Sem Horário';
-        bySchedule[h] = (bySchedule[h] || 0) + 1;
-
-        var st = r.estadoInscricao || 'INSCRIÇÃO REGISTADA';
-        byStatus[st] = (byStatus[st] || 0) + 1;
-      });
-
-      return {
-        total: list.length,
-        hoje: todayCount,
-        registadas: byStatus['INSCRIÇÃO REGISTADA'] || 0,
-        emAnalise: byStatus['EM ANÁLISE'] || 0,
-        admitidos: byStatus['ADMITIDO'] || 0,
-        byCourse: byCourse,
-        bySchedule: bySchedule,
-        byStatus: byStatus
-      };
-    },
-
-    filterRegistrations: function (registrations, filters) {
-      var list = Array.isArray(registrations) ? registrations : [];
-      var f = filters || {};
-      var q = String(f.query || '').trim().toLowerCase();
-
-      return list.filter(function (r) {
-        if (f.curso && r.curso !== f.curso) return false;
-        if (f.horario && r.horario !== f.horario) return false;
-        if (f.estado && r.estadoInscricao !== f.estado) return false;
-        if (f.classe && r.classe !== f.classe) return false;
-        if (q) {
-          var haystack = [
-            r.idInscricao,
-            r.nomeCompleto,
-            r.telefone,
-            r.email,
-            r.curso,
-            r.observacoes
-          ].join(' ').toLowerCase();
-          if (haystack.indexOf(q) === -1) return false;
+    if (Array.isArray(serverData.cursos) && serverData.cursos.length > 0) {
+      // Preservar descrições ricas caso os nomes coincidam; criar card limpo para novos cursos
+      var byName = {};
+      base.cursos.forEach(function (c) { byName[c.nome.toLowerCase()] = c; });
+      base.cursos = serverData.cursos.map(function (item, idx) {
+        if (typeof item === 'string') {
+          var existing = byName[item.trim().toLowerCase()];
+          if (existing) return existing;
+          return {
+            id: 'curso-' + (idx + 1),
+            nome: item.trim(),
+            categoria: 'Formação Teológica',
+            resumo: 'Curso integrante do plano formativo do Departamento de Formação Teológica da IADEMO.',
+            nivelRecomendado: 'Aberto a candidatos elegíveis'
+          };
         }
-        return true;
+        return item;
+      });
+    }
+    if (Array.isArray(serverData.classes) && serverData.classes.length > 0) {
+      base.classes = serverData.classes;
+    }
+    if (Array.isArray(serverData.horarios) && serverData.horarios.length > 0) {
+      base.horarios = serverData.horarios.map(function (h, idx) {
+        if (typeof h === 'string') {
+          var text = h.trim();
+          var matchParen = text.match(/^([^(]+)\(([^)]+)\)$/);
+          return {
+            codigo: 'OPCAO_' + String.fromCharCode(65 + idx),
+            titulo: matchParen ? matchParen[1].trim() : 'Opção ' + (idx + 1),
+            periodo: matchParen ? matchParen[2].trim() : text,
+            detalhe: 'Horário disponível para o presente ciclo lectivo',
+            valor: text
+          };
+        }
+        return h;
+      });
+    }
+    return base;
+  }
+
+  function isRegistrationWindowOpen(config) {
+    var ins = (config && config.inscricoes) || {};
+    if (ins.abertas === false) return false;
+    var todayIso = new Date().toISOString().slice(0, 10);
+    if (ins.dataInicio && /^\d{4}-\d{2}-\d{2}$/.test(ins.dataInicio) && todayIso < ins.dataInicio) {
+      return false;
+    }
+    if (ins.dataFim && /^\d{4}-\d{2}-\d{2}$/.test(ins.dataFim) && todayIso > ins.dataFim) {
+      return false;
+    }
+    return true;
+  }
+
+  var isSubmittingLock = false;
+
+  var RegistrationController = {
+    isRegistrationWindowOpen: isRegistrationWindowOpen,
+
+    loadPublicConfiguration: function () {
+      return root.IADEMO.ApiClient.getPublicConfig()
+        .then(function (res) {
+          if (res && res.ok && res.data) {
+            return { config: mergePublicConfig(res.data), fromServer: true };
+          }
+          return { config: root.IADEMO.Config.cloneDefaultConfig(), fromServer: false };
+        })
+        .catch(function () {
+          return { config: root.IADEMO.Config.cloneDefaultConfig(), fromServer: false };
+        });
+    },
+
+    validateDraft: function (formData, activeConfig) {
+      var cfg = activeConfig || root.IADEMO.Config.DEFAULT_PUBLIC_CONFIG;
+      var allowedCourses = (cfg.cursos || []).map(function (c) { return c.nome; });
+      var allowedClasses = cfg.classes || [];
+      var allowedSchedules = (cfg.horarios || []).map(function (h) { return h.valor; });
+
+      return root.IADEMO.Validators.validateRegistrationPayload(formData, {
+        allowedCourses: allowedCourses,
+        allowedClasses: allowedClasses,
+        allowedSchedules: allowedSchedules
       });
     },
 
-    exportToCsv: function (registrations, filenamePrefix) {
-      var list = Array.isArray(registrations) ? registrations : [];
-      var headers = [
-        'ID_INSCRICAO',
-        'DATA_INSCRICAO',
-        'NOME_COMPLETO',
-        'SEXO',
-        'IDADE',
-        'CLASSE',
-        'TELEFONE',
-        'EMAIL',
-        'CURSO',
-        'HORARIO',
-        'ESTADO_INSCRICAO',
-        'ESTADO_EMAIL',
-        'OBSERVACOES'
-      ];
+    submit: function (formData, activeConfig) {
+      if (isSubmittingLock) {
+        return Promise.resolve({
+          ok: false,
+          code: 'ALREADY_SUBMITTING',
+          message: 'A sua inscrição já está a ser processada. Por favor, aguarde.'
+        });
+      }
 
-      var rows = [headers.join(';')];
-      list.forEach(function (r) {
-        rows.push([
-          escapeCsvCell(r.idInscricao),
-          escapeCsvCell(r.dataInscricao),
-          escapeCsvCell(r.nomeCompleto),
-          escapeCsvCell(r.sexo),
-          escapeCsvCell(r.idade),
-          escapeCsvCell(r.classe),
-          escapeCsvCell(r.telefone),
-          escapeCsvCell(r.email),
-          escapeCsvCell(r.curso),
-          escapeCsvCell(r.horario),
-          escapeCsvCell(r.estadoInscricao),
-          escapeCsvCell(r.estadoEmail),
-          escapeCsvCell(r.observacoes)
-        ].join(';'));
-      });
+      if (!isRegistrationWindowOpen(activeConfig)) {
+        return Promise.resolve({
+          ok: false,
+          code: 'REGISTRATIONS_CLOSED',
+          message: activeConfig.inscricoes.mensagemEncerramento
+        });
+      }
 
-      // UTF-8 BOM para o Microsoft Excel em Português abrir acentos e colunas directamente
-      var csvContent = '\uFEFF' + rows.join('\r\n');
-      var blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-      var url = URL.createObjectURL(blob);
-      var a = document.createElement('a');
-      var dateTag = new Date().toISOString().slice(0, 10);
-      a.href = url;
-      a.download = (filenamePrefix || 'Inscricoes_Formacao_Teologica_IADEMO') + '_' + dateTag + '.csv';
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+      var validation = RegistrationController.validateDraft(formData, activeConfig);
+      if (!validation.valid) {
+        return Promise.resolve({
+          ok: false,
+          code: 'VALIDATION_ERROR',
+          message: validation.firstError,
+          errors: validation.errors
+        });
+      }
+
+      var sig = computeSubmissionSignature(validation.normalized);
+      if (hasRecentDuplicateInSession(sig)) {
+        return Promise.resolve({
+          ok: false,
+          code: 'DUPLICATE_SUBMISSION',
+          message: 'Já submeteu recentemente uma inscrição com estes mesmos dados para este curso.'
+        });
+      }
+
+      isSubmittingLock = true;
+      return root.IADEMO.ApiClient.submitRegistration(validation.normalized)
+        .then(function (serverRes) {
+          isSubmittingLock = false;
+          if (!serverRes || !serverRes.ok || !serverRes.data || !serverRes.data.idInscricao) {
+            return {
+              ok: false,
+              code: (serverRes && serverRes.code) || 'SERVER_REJECTED',
+              message: (serverRes && serverRes.message) || 'Não foi possível confirmar a gravação da inscrição.',
+              errors: (serverRes && serverRes.errors) || {}
+            };
+          }
+          recordSubmissionInSession(sig);
+          return serverRes;
+        })
+        .catch(function (err) {
+          isSubmittingLock = false;
+          return {
+            ok: false,
+            code: 'NETWORK_ERROR',
+            message: (err && err.message) || 'Erro de comunicação com o servidor. Tente novamente.'
+          };
+        });
     }
   };
 
   root.IADEMO = root.IADEMO || {};
-  root.IADEMO.AdminController = AdminController;
+  root.IADEMO.RegistrationController = RegistrationController;
 
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = AdminController;
+    module.exports = RegistrationController;
   }
 })(typeof window !== 'undefined' ? window : globalThis);
 
@@ -1870,592 +1980,501 @@ a:focus-visible {
 })(typeof window !== 'undefined' ? window : globalThis);
 
 </script>
-  <!-- Módulo: admin/js/admin-app.js -->
+  <!-- Módulo: frontend/js/public-app.js -->
 <script>
 /**
- * Página do Administrador — Interface de Gestão para Secretaria & Coordenação IADEMO
+ * Portal Público — Ligação de Interface DOM com Controladores e Módulos (Clean Architecture)
  */
 (function () {
   'use strict';
 
   var state = {
-    registrations: [],
-    filtered: [],
-    rawSettings: {},
-    logs: [],
-    metadata: {},
-    selectedCandidate: null
+    config: window.IADEMO.Config.cloneDefaultConfig(),
+    lastConfirmedRegistration: null
   };
 
   function el(id) {
     return document.getElementById(id);
   }
 
-  function showToast(msg, isError) {
-    var box = el('adminToast');
-    if (!box) return;
-    box.textContent = msg;
-    box.className = isError
-      ? 'rounded-xl px-4 py-3 text-sm font-semibold shadow-sm bg-red-50 border border-red-200 text-red-800'
-      : 'rounded-xl px-4 py-3 text-sm font-semibold shadow-sm bg-emerald-50 border border-emerald-200 text-emerald-900';
-    box.classList.remove('hidden');
-    setTimeout(function () {
-      box.classList.add('hidden');
-    }, 5000);
+  function applyEmbeddedLogos() {
+    if (!window.IADEMO || !window.IADEMO.LogoData || !window.IADEMO.LogoData.dataUri) return;
+    var uri = window.IADEMO.LogoData.dataUri;
+    ['headerLogo', 'heroCardLogo', 'footerLogo'].forEach(function (imgId) {
+      var img = el(imgId);
+      if (img) img.src = uri;
+    });
   }
 
-  function statusBadgeClass(st) {
-    switch (st) {
-      case 'ADMITIDO':
-        return 'bg-emerald-100 text-emerald-800 border-emerald-300';
-      case 'EM ANÁLISE':
-        return 'bg-indigo-100 text-indigo-800 border-indigo-300';
-      case 'LISTA DE ESPERA':
-        return 'bg-purple-100 text-purple-800 border-purple-300';
-      case 'CANCELADO':
-        return 'bg-red-100 text-red-800 border-red-300';
-      default:
-        return 'bg-amber-100 text-amber-900 border-amber-300';
-    }
-  }
-
-  function applyLogosAndLinks() {
-    if (window.IADEMO && window.IADEMO.LogoData && window.IADEMO.LogoData.dataUri) {
-      ['loginLogo', 'dashLogo'].forEach(function (id) {
-        if (el(id)) el(id).src = window.IADEMO.LogoData.dataUri;
-      });
-    }
+  function updateAdminLinkForGas() {
+    var link = el('adminPortalLink');
+    if (!link) return;
     if (window.IADEMO.ApiClient.isGasWebApp()) {
-      var pubUrl = window.location.pathname;
-      if (el('backToPublicLink')) el('backToPublicLink').href = pubUrl;
-      if (el('openPublicPortalBtn')) el('openPublicPortalBtn').href = pubUrl;
+      link.href = '?page=admin';
     }
   }
 
-  function populateFilterDropdowns() {
-    var coursesSet = {};
-    var schedulesSet = {};
-    state.registrations.forEach(function (r) {
-      if (r.curso) coursesSet[r.curso] = true;
-      if (r.horario) schedulesSet[r.horario] = true;
-    });
+  function renderInstitutionalTexts(cfg) {
+    var inst = cfg.instituicao || {};
+    if (el('headerChurchName')) el('headerChurchName').textContent = inst.nomeIgreja || 'IADEMO';
+    if (el('footerChurchName')) el('footerChurchName').textContent = inst.nomeIgreja || 'IADEMO';
+    if (el('headerDeptName')) el('headerDeptName').textContent = inst.departamento || 'Departamento de Formação Teológica';
+    if (el('heroYear')) el('heroYear').textContent = String(inst.anoReferencia || new Date().getFullYear());
+    if (el('contactLocation')) el('contactLocation').textContent = inst.localizacao || '';
 
-    var cSel = el('filterCurso');
-    var prevC = cSel.value;
-    cSel.innerHTML = '<option value="">Todos os cursos</option>';
-    Object.keys(coursesSet).sort().forEach(function (c) {
-      var o = document.createElement('option');
-      o.value = c;
-      o.textContent = c;
-      cSel.appendChild(o);
-    });
-    cSel.value = prevC;
+    var waFormatted = inst.whatsappFormatado || window.IADEMO.Validators.formatMozPhoneDisplay(inst.whatsappSecretaria || '+258843608914');
+    var waInquiryUrl = window.IADEMO.WhatsApp.buildPublicInquiryLink(inst.whatsappSecretaria, inst.sigla);
 
-    var hSel = el('filterHorario');
-    var prevH = hSel.value;
-    hSel.innerHTML = '<option value="">Todos os horários</option>';
-    Object.keys(schedulesSet).sort().forEach(function (h) {
-      var o = document.createElement('option');
-      o.value = h;
-      o.textContent = h;
-      hSel.appendChild(o);
-    });
-    hSel.value = prevH;
+    if (el('contactWhatsappNumber')) el('contactWhatsappNumber').textContent = waFormatted;
+    if (el('contactWhatsappBtn')) el('contactWhatsappBtn').href = waInquiryUrl;
+    if (el('closedWhatsappBtn')) el('closedWhatsappBtn').href = waInquiryUrl;
+
+    if (inst.emailInstitucionalPublico) {
+      el('contactPublicEmail').textContent = inst.emailInstitucionalPublico;
+      el('contactPublicEmailWrap').classList.remove('hidden');
+    } else {
+      el('contactPublicEmailWrap').classList.add('hidden');
+    }
+
+    var isOpen = window.IADEMO.RegistrationController.isRegistrationWindowOpen(cfg);
+    if (!isOpen) {
+      el('heroStatusDot').className = 'w-2.5 h-2.5 rounded-full bg-amber-400';
+      el('heroCycleBadge').textContent = 'Inscrições Encerradas • Ciclo ' + (inst.anoReferencia || '');
+      el('registrationFormCard').classList.add('hidden');
+      el('closedRegistrationsMessage').textContent = cfg.inscricoes.mensagemEncerramento;
+      el('closedRegistrationsCard').classList.remove('hidden');
+    } else {
+      el('heroStatusDot').className = 'w-2.5 h-2.5 rounded-full bg-emerald-400';
+      el('heroCycleBadge').textContent = 'Inscrições Abertas • Ciclo Formativo ' + (inst.anoReferencia || '');
+      el('closedRegistrationsCard').classList.add('hidden');
+      if (!state.lastConfirmedRegistration) {
+        el('registrationFormCard').classList.remove('hidden');
+      }
+    }
   }
 
-  function renderKpisAndBreakdown() {
-    var kpis = window.IADEMO.AdminController.computeKpis(state.registrations);
-    el('kpiTotal').textContent = String(kpis.total);
-    el('kpiHoje').textContent = String(kpis.hoje);
-    el('kpiRegistadas').textContent = String(kpis.registadas);
-    el('kpiAnalise').textContent = String(kpis.emAnalise);
-    el('kpiAdmitidos').textContent = String(kpis.admitidos);
+  function renderCourses(cfg) {
+    var grid = el('coursesGrid');
+    var select = el('curso');
+    if (!grid || !select) return;
 
-    var wrap = el('courseBreakdownBadges');
+    grid.innerHTML = '';
+    var currentVal = select.value;
+    select.innerHTML = '<option value="">Seleccione o curso...</option>';
+
+    (cfg.cursos || []).forEach(function (curso) {
+      // Popular select
+      var opt = document.createElement('option');
+      opt.value = curso.nome;
+      opt.textContent = curso.nome;
+      select.appendChild(opt);
+
+      // Criar card
+      var card = document.createElement('article');
+      card.className = 'bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-md transition-all flex flex-col justify-between';
+
+      var top = document.createElement('div');
+      top.className = 'space-y-3';
+
+      var cat = document.createElement('span');
+      cat.className = 'inline-block px-3 py-1 rounded-full bg-gold-50 text-gold-600 border border-gold-100 text-xs font-bold';
+      cat.textContent = curso.categoria || 'Formação Teológica';
+
+      var title = document.createElement('h3');
+      title.className = 'font-institutional text-lg font-bold text-navy-900';
+      title.textContent = curso.nome;
+
+      var desc = document.createElement('p');
+      desc.className = 'text-sm text-slate-600 leading-relaxed';
+      desc.textContent = curso.resumo || '';
+
+      top.appendChild(cat);
+      top.appendChild(title);
+      top.appendChild(desc);
+
+      var bottom = document.createElement('div');
+      bottom.className = 'pt-5 mt-5 border-t border-slate-100 flex items-center justify-between gap-2';
+
+      var level = document.createElement('span');
+      level.className = 'text-xs text-slate-500';
+      level.textContent = curso.nivelRecomendado || '';
+
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'text-xs font-bold text-navy-900 hover:text-gold-600 shrink-0';
+      btn.textContent = 'Inscrever neste curso →';
+      btn.addEventListener('click', function () {
+        select.value = curso.nome;
+        clearFieldError('curso');
+        var formSec = el('inscricao');
+        if (formSec) formSec.scrollIntoView({ behavior: 'smooth' });
+      });
+
+      bottom.appendChild(level);
+      bottom.appendChild(btn);
+
+      card.appendChild(top);
+      card.appendChild(bottom);
+      grid.appendChild(card);
+    });
+
+    if (currentVal) select.value = currentVal;
+  }
+
+  function renderClasses(cfg) {
+    var select = el('classe');
+    if (!select) return;
+    var currentVal = select.value;
+    select.innerHTML = '<option value="">Seleccione o seu nível...</option>';
+
+    (cfg.classes || []).forEach(function (cl) {
+      var opt = document.createElement('option');
+      opt.value = cl;
+      opt.textContent = cl;
+      select.appendChild(opt);
+    });
+
+    if (currentVal) select.value = currentVal;
+  }
+
+  function renderSchedules(cfg) {
+    var showcase = el('schedulesShowcase');
+    var cardsWrap = el('scheduleCardsContainer');
+    var hiddenInput = el('horario');
+    if (!cardsWrap || !hiddenInput) return;
+
+    if (showcase) showcase.innerHTML = '';
+    cardsWrap.innerHTML = '';
+
+    (cfg.horarios || []).forEach(function (h, idx) {
+      // Secção informativa 4
+      if (showcase) {
+        var infoCard = document.createElement('div');
+        infoCard.className = 'rounded-2xl border border-slate-200 bg-slate-50/70 p-6 flex items-start gap-4';
+        var badge = document.createElement('div');
+        badge.className = 'w-12 h-12 rounded-xl bg-navy-900 text-gold-400 font-extrabold flex items-center justify-center shrink-0 text-sm';
+        badge.textContent = idx === 0 ? 'OP. A' : 'OP. B';
+        var txtWrap = document.createElement('div');
+        var hTitle = document.createElement('h3');
+        hTitle.className = 'font-bold text-lg text-navy-900';
+        hTitle.textContent = h.titulo;
+        var hPeriod = document.createElement('p');
+        hPeriod.className = 'text-gold-600 font-bold text-sm mt-0.5';
+        hPeriod.textContent = h.periodo;
+        var hDet = document.createElement('p');
+        hDet.className = 'text-slate-600 text-xs sm:text-sm mt-1';
+        hDet.textContent = h.detalhe || '';
+        txtWrap.appendChild(hTitle);
+        txtWrap.appendChild(hPeriod);
+        txtWrap.appendChild(hDet);
+        infoCard.appendChild(badge);
+        infoCard.appendChild(txtWrap);
+        showcase.appendChild(infoCard);
+      }
+
+      // Card seleccionável no formulário
+      var cardBtn = document.createElement('div');
+      cardBtn.setAttribute('role', 'radio');
+      cardBtn.setAttribute('aria-checked', hiddenInput.value === h.valor ? 'true' : 'false');
+      cardBtn.setAttribute('tabindex', '0');
+      cardBtn.dataset.scheduleValue = h.valor;
+      cardBtn.className = 'selectable-card rounded-xl border-2 border-slate-200 bg-slate-50/60 p-4 flex items-start justify-between gap-3' +
+        (hiddenInput.value === h.valor ? ' is-selected' : '');
+
+      var left = document.createElement('div');
+      var optTag = document.createElement('span');
+      optTag.className = 'text-[11px] font-extrabold uppercase tracking-wider text-gold-600';
+      optTag.textContent = 'Opção ' + String.fromCharCode(65 + idx);
+      var cTitle = document.createElement('p');
+      cTitle.className = 'font-bold text-navy-900 text-base mt-0.5';
+      cTitle.textContent = h.titulo;
+      var cTime = document.createElement('p');
+      cTime.className = 'text-sm text-slate-700 font-medium mt-0.5';
+      cTime.textContent = h.periodo;
+      left.appendChild(optTag);
+      left.appendChild(cTitle);
+      left.appendChild(cTime);
+
+      var indicator = document.createElement('span');
+      indicator.className = 'schedule-check w-6 h-6 rounded-full border-2 border-slate-300 flex items-center justify-center text-xs font-bold shrink-0 mt-1';
+      indicator.textContent = hiddenInput.value === h.valor ? '✓' : '';
+
+      cardBtn.appendChild(left);
+      cardBtn.appendChild(indicator);
+
+      function selectThisSchedule() {
+        hiddenInput.value = h.valor;
+        Array.prototype.forEach.call(cardsWrap.children, function (sibling) {
+          var active = sibling.dataset.scheduleValue === h.valor;
+          sibling.classList.toggle('is-selected', active);
+          sibling.setAttribute('aria-checked', active ? 'true' : 'false');
+          var chk = sibling.querySelector('.schedule-check');
+          if (chk) {
+            chk.textContent = active ? '✓' : '';
+            chk.className = active
+              ? 'schedule-check w-6 h-6 rounded-full bg-gold-500 border-2 border-gold-500 text-navy-950 flex items-center justify-center text-xs font-bold shrink-0 mt-1'
+              : 'schedule-check w-6 h-6 rounded-full border-2 border-slate-300 flex items-center justify-center text-xs font-bold shrink-0 mt-1';
+          }
+        });
+        clearFieldError('horario');
+      }
+
+      cardBtn.addEventListener('click', selectThisSchedule);
+      cardBtn.addEventListener('keydown', function (ev) {
+        if (ev.key === ' ' || ev.key === 'Enter') {
+          ev.preventDefault();
+          selectThisSchedule();
+        }
+      });
+
+      cardsWrap.appendChild(cardBtn);
+    });
+  }
+
+  function renderFaq(cfg) {
+    var wrap = el('faqContainer');
+    if (!wrap) return;
     wrap.innerHTML = '';
-    var keys = Object.keys(kpis.byCourse);
-    if (keys.length === 0) {
-      var empty = document.createElement('span');
-      empty.className = 'text-xs text-slate-400';
-      empty.textContent = 'Sem inscrições registadas até ao momento.';
-      wrap.appendChild(empty);
-      return;
-    }
-    keys.forEach(function (courseName) {
-      var pill = document.createElement('span');
-      pill.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-xs font-semibold text-navy-900';
-      pill.textContent = courseName + ': ' + kpis.byCourse[courseName];
-      wrap.appendChild(pill);
+
+    (cfg.perguntasFrequentes || []).forEach(function (item) {
+      var details = document.createElement('details');
+      details.className = 'group bg-slate-50 border border-slate-200 rounded-xl p-5 open:bg-white open:shadow-sm transition-all';
+
+      var summary = document.createElement('summary');
+      summary.className = 'font-bold text-navy-900 cursor-pointer list-none flex items-center justify-between gap-4 text-sm sm:text-base';
+      var qSpan = document.createElement('span');
+      qSpan.textContent = item.pergunta;
+      var plus = document.createElement('span');
+      plus.className = 'text-gold-600 font-extrabold text-xl group-open:rotate-45 transition-transform';
+      plus.textContent = '+';
+      summary.appendChild(qSpan);
+      summary.appendChild(plus);
+
+      var ans = document.createElement('p');
+      ans.className = 'mt-3 pt-3 border-t border-slate-100 text-sm text-slate-600 leading-relaxed';
+      ans.textContent = item.resposta;
+
+      details.appendChild(summary);
+      details.appendChild(ans);
+      wrap.appendChild(details);
     });
   }
 
-  function applyFiltersAndRenderTable() {
-    var filters = {
-      query: el('filterQuery').value,
-      curso: el('filterCurso').value,
-      horario: el('filterHorario').value,
-      estado: el('filterEstado').value
+  function showFieldError(field, msg) {
+    var errEl = el('err-' + field);
+    var inputEl = el(field);
+    if (errEl) {
+      errEl.textContent = msg;
+      errEl.classList.remove('hidden');
+    }
+    if (inputEl && inputEl.type !== 'hidden' && inputEl.type !== 'checkbox') {
+      inputEl.classList.add('field-error');
+    }
+  }
+
+  function clearFieldError(field) {
+    var errEl = el('err-' + field);
+    var inputEl = el(field);
+    if (errEl) {
+      errEl.textContent = '';
+      errEl.classList.add('hidden');
+    }
+    if (inputEl) {
+      inputEl.classList.remove('field-error');
+    }
+  }
+
+  function clearAllErrors() {
+    ['nomeCompleto', 'sexo', 'idade', 'classe', 'telefone', 'email', 'curso', 'horario', 'consentimento'].forEach(clearFieldError);
+    var alertBox = el('formGlobalAlert');
+    if (alertBox) {
+      alertBox.textContent = '';
+      alertBox.classList.add('hidden');
+    }
+  }
+
+  function setSubmittingUI(busy) {
+    var btn = el('submitBtn');
+    var spinner = el('submitBtnSpinner');
+    var txt = el('submitBtnText');
+    if (!btn) return;
+    btn.disabled = busy;
+    if (spinner) spinner.classList.toggle('hidden', !busy);
+    if (txt) txt.textContent = busy ? 'A REGISTAR INSCRIÇÃO...' : 'CONFIRMAR INSCRIÇÃO';
+  }
+
+  function collectFormData() {
+    return {
+      nomeCompleto: el('nomeCompleto').value,
+      sexo: el('sexo').value,
+      idade: el('idade').value,
+      classe: el('classe').value,
+      telefone: el('telefone').value,
+      email: el('email').value,
+      curso: el('curso').value,
+      horario: el('horario').value,
+      consentimento: el('consentimento').checked,
+      website_url: el('website_url').value
     };
-    state.filtered = window.IADEMO.AdminController.filterRegistrations(state.registrations, filters);
-    el('filteredCountLabel').textContent = 'A mostrar ' + state.filtered.length + ' de ' + state.registrations.length + ' inscrições';
+  }
 
-    var tbody = el('registrationsTableBody');
-    tbody.innerHTML = '';
+  function presentSuccessScreen(regData) {
+    state.lastConfirmedRegistration = regData;
 
-    if (state.filtered.length === 0) {
-      var trEmpty = document.createElement('tr');
-      var tdEmpty = document.createElement('td');
-      tdEmpty.colSpan = 6;
-      tdEmpty.className = 'py-10 px-4 text-center text-slate-500 text-sm';
-      tdEmpty.textContent = 'Nenhuma inscrição corresponde aos critérios seleccionados.';
-      trEmpty.appendChild(tdEmpty);
-      tbody.appendChild(trEmpty);
-      return;
-    }
+    el('resIdInscricao').textContent = regData.idInscricao;
+    el('resDataHora').textContent = 'Registado em: ' + (regData.dataInscricao || new Date().toLocaleString('pt-PT'));
+    el('resNome').textContent = regData.nomeCompleto;
+    var contacts = [];
+    if (regData.telefone) contacts.push(window.IADEMO.Validators.formatMozPhoneDisplay(regData.telefone));
+    if (regData.email) contacts.push(regData.email);
+    el('resContacto').textContent = contacts.join(' • ') || '—';
+    el('resCurso').textContent = regData.curso;
+    el('resHorario').textContent = regData.horario;
 
-    state.filtered.forEach(function (r) {
-      var tr = document.createElement('tr');
-      tr.className = 'hover:bg-slate-50/80 transition-colors';
-
-      // Coluna 1: ID + Data
-      var tdId = document.createElement('td');
-      tdId.className = 'py-3.5 px-4 whitespace-nowrap';
-      var pId = document.createElement('p');
-      pId.className = 'font-bold text-navy-900 text-xs sm:text-sm';
-      pId.textContent = r.idInscricao;
-      var pDt = document.createElement('p');
-      pDt.className = 'text-[11px] text-slate-500';
-      pDt.textContent = r.dataInscricao || '';
-      tdId.appendChild(pId);
-      tdId.appendChild(pDt);
-
-      // Coluna 2: Candidato
-      var tdName = document.createElement('td');
-      tdName.className = 'py-3.5 px-4';
-      var pName = document.createElement('p');
-      pName.className = 'font-semibold text-slate-900';
-      pName.textContent = r.nomeCompleto;
-      var pMeta = document.createElement('p');
-      pMeta.className = 'text-xs text-slate-500';
-      pMeta.textContent = [r.sexo, r.idade ? r.idade + ' anos' : '', r.classe].filter(Boolean).join(' • ');
-      tdName.appendChild(pName);
-      tdName.appendChild(pMeta);
-
-      // Coluna 3: Curso & Horário
-      var tdCourse = document.createElement('td');
-      tdCourse.className = 'py-3.5 px-4';
-      var pCourse = document.createElement('p');
-      pCourse.className = 'font-semibold text-navy-900 text-xs sm:text-sm';
-      pCourse.textContent = r.curso;
-      var pSched = document.createElement('p');
-      pSched.className = 'text-xs text-slate-500';
-      pSched.textContent = r.horario;
-      tdCourse.appendChild(pCourse);
-      tdCourse.appendChild(pSched);
-
-      // Coluna 4: Contactos
-      var tdContact = document.createElement('td');
-      tdContact.className = 'py-3.5 px-4 text-xs';
-      if (r.telefone) {
-        var pTel = document.createElement('p');
-        pTel.className = 'font-medium text-slate-800';
-        pTel.textContent = window.IADEMO.Validators.formatMozPhoneDisplay(r.telefone);
-        tdContact.appendChild(pTel);
+    var emailNotice = el('resEmailNotice');
+    if (regData.email) {
+      if (regData.estadoEmail === 'ENVIADO') {
+        emailNotice.textContent = 'Enviámos também uma cópia deste comprovativo para o email ' + regData.email + '.';
+      } else {
+        emailNotice.textContent = 'A sua inscrição está segura e registada. Caso o email demore a chegar, utilize o comprovativo em PDF descarregado abaixo.';
       }
-      if (r.email) {
-        var pEm = document.createElement('p');
-        pEm.className = 'text-slate-500 truncate max-w-[180px]';
-        pEm.textContent = r.email + (r.estadoEmail ? ' (' + r.estadoEmail + ')' : '');
-        tdContact.appendChild(pEm);
-      }
-
-      // Coluna 5: Estado
-      var tdStatus = document.createElement('td');
-      tdStatus.className = 'py-3.5 px-4 whitespace-nowrap';
-      var badge = document.createElement('span');
-      var st = r.estadoInscricao || 'INSCRIÇÃO REGISTADA';
-      badge.className = 'inline-block px-2.5 py-1 rounded-full border text-[11px] font-bold ' + statusBadgeClass(st);
-      badge.textContent = st;
-      tdStatus.appendChild(badge);
-
-      // Coluna 6: Acções
-      var tdAct = document.createElement('td');
-      tdAct.className = 'py-3.5 px-4 text-right whitespace-nowrap space-x-1.5';
-
-      if (r.telefone) {
-        var waLink = document.createElement('a');
-        waLink.href = window.IADEMO.WhatsApp.buildAdminToCandidateLink(
-          r,
-          st === 'ADMITIDO' ? 'ADMISSAO' : 'CONFIRMACAO',
-          state.rawSettings.SIGLA_IGREJA || 'IADEMO'
-        );
-        waLink.target = '_blank';
-        waLink.rel = 'noopener noreferrer';
-        waLink.className = 'inline-block px-2.5 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold';
-        waLink.textContent = 'WhatsApp';
-        tdAct.appendChild(waLink);
-      }
-
-      var btnManage = document.createElement('button');
-      btnManage.type = 'button';
-      btnManage.className = 'px-3 py-1.5 rounded-lg bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold';
-      btnManage.textContent = 'Gerir';
-      btnManage.addEventListener('click', function () {
-        openCandidateModal(r);
-      });
-      tdAct.appendChild(btnManage);
-
-      tr.appendChild(tdId);
-      tr.appendChild(tdName);
-      tr.appendChild(tdCourse);
-      tr.appendChild(tdContact);
-      tr.appendChild(tdStatus);
-      tr.appendChild(tdAct);
-      tbody.appendChild(tr);
-    });
-  }
-
-  function renderSettingsForm() {
-    var s = state.rawSettings || {};
-    el('cfgInscricoesAbertas').value = (s.INSCRICOES_ABERTAS === 'NAO') ? 'NAO' : 'SIM';
-    el('cfgAnoReferencia').value = s.ANO_REFERENCIA || new Date().getFullYear();
-    el('cfgDataInicio').value = s.DATA_INICIO_INSCRICOES || '';
-    el('cfgDataFim').value = s.DATA_FIM_INSCRICOES || '';
-    el('cfgNomeIgreja').value = s.NOME_IGREJA || 'IADEMO — Igreja Assembleia de Deus em Moçambique';
-    el('cfgNomeDepartamento').value = s.NOME_DEPARTAMENTO || 'Departamento de Formação Teológica';
-    el('cfgWhatsappSecretaria').value = s.WHATSAPP_SECRETARIA || '+258843608914';
-    el('cfgEmailPublico').value = s.EMAIL_INSTITUCIONAL_PUBLICO || '';
-    el('cfgEmailActivo').value = s.EMAIL_CONFIRMACAO_ACTIVO || 'SIM';
-    el('cfgNomeRemetente').value = s.NOME_REMETENTE_EMAIL || 'IADEMO | Formação Teológica';
-    el('cfgSendAsAlias').value = s.SEND_AS_ALIAS || '';
-    el('cfgMensagemEncerramento').value = s.MENSAGEM_ENCERRAMENTO || '';
-
-    var toLines = function (pipeStr, fallbackArr) {
-      if (!pipeStr) return (fallbackArr || []).join('\n');
-      return String(pipeStr).split('|').map(function (x) { return x.trim(); }).filter(Boolean).join('\n');
-    };
-
-    var defCfg = window.IADEMO.Config.DEFAULT_PUBLIC_CONFIG;
-    el('cfgCursos').value = toLines(s.CURSOS_DISPONIVEIS, defCfg.cursos.map(function (c) { return c.nome; }));
-    el('cfgClasses').value = toLines(s.CLASSES_DISPONIVEIS, defCfg.classes);
-    el('cfgHorarios').value = toLines(s.HORARIOS_DISPONIVEIS, defCfg.horarios.map(function (h) { return h.valor; }));
-
-    var aliases = (state.metadata && state.metadata.gmailAliases) || [];
-    if (aliases.length > 0) {
-      el('detectedAliasesHint').textContent = 'Aliases detectados no Gmail: ' + aliases.join(', ');
+      emailNotice.classList.remove('hidden');
     } else {
-      el('detectedAliasesHint').textContent = 'Nenhum alias Send-As adicional detectado ainda na conta Google.';
-    }
-  }
-
-  function renderLogsAndLinks() {
-    var meta = state.metadata || {};
-    var sheetLink = el('privateSheetLink');
-    var driveLink = el('privateDriveLink');
-
-    if (meta.spreadsheetUrl) {
-      sheetLink.href = meta.spreadsheetUrl;
-      sheetLink.classList.remove('opacity-50', 'pointer-events-none');
-    } else {
-      sheetLink.href = '#';
-      sheetLink.classList.add('opacity-50', 'pointer-events-none');
+      emailNotice.classList.add('hidden');
     }
 
-    if (meta.driveFolderUrl) {
-      driveLink.href = meta.driveFolderUrl;
-      driveLink.classList.remove('opacity-50', 'pointer-events-none');
-    } else {
-      driveLink.href = '#';
-      driveLink.classList.add('opacity-50', 'pointer-events-none');
+    var inst = state.config.instituicao || {};
+    var waConfirmUrl = window.IADEMO.WhatsApp.buildPostRegistrationToSecretariatLink(
+      regData,
+      inst.whatsappSecretaria,
+      inst.sigla
+    );
+    el('sendWhatsappConfirmBtn').href = waConfirmUrl;
+
+    el('registrationFormCard').classList.add('hidden');
+    el('successCard').classList.remove('hidden');
+    el('inscricao').scrollIntoView({ behavior: 'smooth' });
+
+    // Download imediato automático do PDF oficial
+    try {
+      window.IADEMO.PdfManager.downloadReceipt(regData, state.config);
+    } catch (pdfErr) {
+      console.warn('Download automático do PDF requer clique manual:', pdfErr);
     }
-
-    var tbody = el('logsTableBody');
-    tbody.innerHTML = '';
-    var list = state.logs || [];
-    if (list.length === 0) {
-      var tr0 = document.createElement('tr');
-      var td0 = document.createElement('td');
-      td0.colSpan = 4;
-      td0.className = 'py-6 px-4 text-center text-slate-400';
-      td0.textContent = 'Sem registos de log disponíveis.';
-      tr0.appendChild(td0);
-      tbody.appendChild(tr0);
-      return;
-    }
-
-    list.forEach(function (item) {
-      var tr = document.createElement('tr');
-      [item.dataHora, item.operacao, item.alvo, item.detalhes].forEach(function (val) {
-        var td = document.createElement('td');
-        td.className = 'py-2.5 px-4 text-slate-700';
-        td.textContent = val || '—';
-        tr.appendChild(td);
-      });
-      tbody.appendChild(tr);
-    });
-  }
-
-  function openCandidateModal(candidate) {
-    state.selectedCandidate = candidate;
-    el('modalCandidateTitle').textContent = candidate.idInscricao + ' — ' + candidate.nomeCompleto;
-
-    var details = el('modalCandidateDetails');
-    details.innerHTML = '';
-    var pairs = [
-      ['Data de Registo', candidate.dataInscricao],
-      ['Sexo / Idade', (candidate.sexo || '—') + ' • ' + (candidate.idade || '—') + ' anos'],
-      ['Classe / Nível', candidate.classe || '—'],
-      ['Curso', candidate.curso || '—'],
-      ['Horário', candidate.horario || '—'],
-      ['Telefone', candidate.telefone ? window.IADEMO.Validators.formatMozPhoneDisplay(candidate.telefone) : 'Não informado'],
-      ['Email', candidate.email || 'Não informado'],
-      ['Estado Email', candidate.estadoEmail || '—']
-    ];
-
-    pairs.forEach(function (pair) {
-      var div = document.createElement('div');
-      var dt = document.createElement('p');
-      dt.className = 'text-[11px] font-bold text-slate-500 uppercase';
-      dt.textContent = pair[0];
-      var dd = document.createElement('p');
-      dd.className = 'font-semibold text-slate-900';
-      dd.textContent = pair[1];
-      div.appendChild(dt);
-      div.appendChild(dd);
-      details.appendChild(div);
-    });
-
-    el('modalStatusSelect').value = candidate.estadoInscricao || 'INSCRIÇÃO REGISTADA';
-    el('modalObservacoes').value = candidate.observacoes || '';
-
-    var driveBtn = el('modalDrivePdfLink');
-    if (candidate.pdfLinkPrivado) {
-      driveBtn.href = candidate.pdfLinkPrivado;
-      driveBtn.classList.remove('hidden');
-    } else {
-      driveBtn.classList.add('hidden');
-    }
-
-    el('modalResendEmailBtn').disabled = !candidate.email;
-    el('modalResendEmailBtn').classList.toggle('opacity-50', !candidate.email);
-
-    var waBox = el('modalWhatsappBox');
-    if (candidate.telefone) {
-      var sigla = state.rawSettings.SIGLA_IGREJA || 'IADEMO';
-      el('waTplConfirm').href = window.IADEMO.WhatsApp.buildAdminToCandidateLink(candidate, 'CONFIRMACAO', sigla);
-      el('waTplAdmit').href = window.IADEMO.WhatsApp.buildAdminToCandidateLink(candidate, 'ADMISSAO', sigla);
-      el('waTplStart').href = window.IADEMO.WhatsApp.buildAdminToCandidateLink(candidate, 'INICIO_AULAS', sigla);
-      el('waTplFix').href = window.IADEMO.WhatsApp.buildAdminToCandidateLink(candidate, 'REGULARIZACAO', sigla);
-      waBox.classList.remove('hidden');
-    } else {
-      waBox.classList.add('hidden');
-    }
-
-    el('candidateModal').classList.remove('hidden');
-  }
-
-  function hydrateDashboard(data) {
-    state.registrations = (data && data.registrations) || [];
-    state.rawSettings = (data && data.settings) || {};
-    state.logs = (data && data.logs) || [];
-    state.metadata = (data && data.metadata) || {};
-
-    if (state.metadata.operatorLabel) {
-      el('adminIdentityBadge').textContent = 'Sessão Autorizada • ' + state.metadata.operatorLabel;
-    }
-
-    populateFilterDropdowns();
-    renderKpisAndBreakdown();
-    applyFiltersAndRenderTable();
-    renderSettingsForm();
-    renderLogsAndLinks();
-
-    el('adminLoginScreen').classList.add('hidden');
-    el('adminDashboardWrap').classList.remove('hidden');
   }
 
   function bindEvents() {
-    // Login
-    el('adminLoginForm').addEventListener('submit', function (ev) {
-      ev.preventDefault();
-      el('loginAlert').classList.add('hidden');
-      el('loginSubmitBtn').disabled = true;
-      el('loginSubmitBtn').textContent = 'A verificar credenciais...';
-
-      window.IADEMO.AdminController.loginWithPin(el('adminPinInput').value)
-        .then(function (res) {
-          el('loginSubmitBtn').disabled = false;
-          el('loginSubmitBtn').textContent = 'Entrar no Painel Administrativo';
-          if (!res || !res.ok) {
-            el('loginAlert').textContent = (res && res.message) || 'PIN inválido ou acesso não autorizado.';
-            el('loginAlert').classList.remove('hidden');
-            return;
-          }
-          el('adminPinInput').value = '';
-          hydrateDashboard(res.data);
-        })
-        .catch(function (err) {
-          el('loginSubmitBtn').disabled = false;
-          el('loginSubmitBtn').textContent = 'Entrar no Painel Administrativo';
-          el('loginAlert').textContent = err.message || 'Erro de comunicação.';
-          el('loginAlert').classList.remove('hidden');
-        });
-    });
-
-    // Logout & Refresh
-    el('logoutBtn').addEventListener('click', function () {
-      window.IADEMO.AdminController.logout().then(function () {
-        el('adminDashboardWrap').classList.add('hidden');
-        el('adminLoginScreen').classList.remove('hidden');
+    var menuBtn = el('mobileMenuBtn');
+    var mobileMenu = el('mobileMenu');
+    if (menuBtn && mobileMenu) {
+      menuBtn.addEventListener('click', function () {
+        var hidden = mobileMenu.classList.toggle('hidden');
+        menuBtn.setAttribute('aria-expanded', hidden ? 'false' : 'true');
       });
+      mobileMenu.querySelectorAll('a').forEach(function (a) {
+        a.addEventListener('click', function () {
+          mobileMenu.classList.add('hidden');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+    }
+
+    // Limpeza de erro ao interagir com campos
+    ['nomeCompleto', 'sexo', 'idade', 'classe', 'telefone', 'email', 'curso', 'consentimento'].forEach(function (f) {
+      var input = el(f);
+      if (!input) return;
+      input.addEventListener('input', function () { clearFieldError(f); });
+      input.addEventListener('change', function () { clearFieldError(f); });
     });
 
-    el('refreshDataBtn').addEventListener('click', function () {
-      window.IADEMO.AdminController.fetchDashboardData().then(function (res) {
-        if (res && res.ok) {
-          hydrateDashboard(res.data);
-          showToast('Dados actualizados com sucesso.', false);
-        } else {
-          showToast((res && res.message) || 'Sessão expirada.', true);
+    // Submissão do formulário
+    var form = el('registrationForm');
+    if (form) {
+      form.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        clearAllErrors();
+
+        var draft = collectFormData();
+        var check = window.IADEMO.RegistrationController.validateDraft(draft, state.config);
+        if (!check.valid) {
+          Object.keys(check.errors).forEach(function (key) {
+            if (key !== 'contacto') showFieldError(key, check.errors[key]);
+          });
+          var globalBox = el('formGlobalAlert');
+          globalBox.textContent = check.firstError;
+          globalBox.classList.remove('hidden');
+
+          var firstFieldKey = Object.keys(check.errors)[0];
+          var focusTarget = el(firstFieldKey === 'contacto' ? 'telefone' : firstFieldKey);
+          if (focusTarget && typeof focusTarget.focus === 'function') focusTarget.focus();
+          return;
         }
+
+        setSubmittingUI(true);
+        window.IADEMO.RegistrationController.submit(draft, state.config)
+          .then(function (res) {
+            setSubmittingUI(false);
+            if (!res || !res.ok) {
+              if (res && res.errors) {
+                Object.keys(res.errors).forEach(function (k) {
+                  if (k !== 'contacto') showFieldError(k, res.errors[k]);
+                });
+              }
+              var alertBox = el('formGlobalAlert');
+              alertBox.textContent = (res && res.message) || 'Não foi possível concluir a inscrição.';
+              alertBox.classList.remove('hidden');
+              alertBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              return;
+            }
+            presentSuccessScreen(res.data);
+          });
       });
+    }
+
+    // Botões de PDF & Nova Inscrição
+    el('downloadPdfAgainBtn').addEventListener('click', function () {
+      if (state.lastConfirmedRegistration) {
+        window.IADEMO.PdfManager.downloadReceipt(state.lastConfirmedRegistration, state.config);
+      }
     });
 
-    // Navegação por Abas
-    document.querySelectorAll('.admin-tab-btn').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var targetId = btn.dataset.tab;
-        ['tab-inscricoes', 'tab-configuracoes', 'tab-logs'].forEach(function (secId) {
-          el(secId).classList.toggle('hidden', secId !== targetId);
-        });
-        document.querySelectorAll('.admin-tab-btn').forEach(function (b) {
-          var active = b.dataset.tab === targetId;
-          b.className = active
-            ? 'admin-tab-btn px-4 py-2.5 rounded-t-lg bg-slate-100 text-navy-900 font-bold text-xs sm:text-sm'
-            : 'admin-tab-btn px-4 py-2.5 rounded-t-lg text-slate-200 hover:bg-white/10 font-semibold text-xs sm:text-sm';
-        });
-      });
+    el('printReceiptBtn').addEventListener('click', function () {
+      if (state.lastConfirmedRegistration) {
+        window.IADEMO.PdfManager.printReceipt(state.lastConfirmedRegistration, state.config);
+      }
     });
 
-    // Filtros e Pesquisa
-    ['filterQuery', 'filterCurso', 'filterHorario', 'filterEstado'].forEach(function (fid) {
-      el(fid).addEventListener('input', applyFiltersAndRenderTable);
-      el(fid).addEventListener('change', applyFiltersAndRenderTable);
-    });
-
-    el('clearFiltersBtn').addEventListener('click', function () {
-      el('filterQuery').value = '';
-      el('filterCurso').value = '';
-      el('filterHorario').value = '';
-      el('filterEstado').value = '';
-      applyFiltersAndRenderTable();
-    });
-
-    el('exportCsvBtn').addEventListener('click', function () {
-      window.IADEMO.AdminController.exportToCsv(state.filtered, 'Pauta_Inscricoes_IADEMO');
-    });
-
-    // Guardar Configurações
-    el('settingsForm').addEventListener('submit', function (ev) {
-      ev.preventDefault();
-      var joinPipe = function (txt) {
-        return String(txt || '')
-          .split(/\r?\n/)
-          .map(function (x) { return x.trim(); })
-          .filter(Boolean)
-          .join(' | ');
-      };
-
-      var settingsPayload = {
-        INSCRICOES_ABERTAS: el('cfgInscricoesAbertas').value,
-        ANO_REFERENCIA: el('cfgAnoReferencia').value.trim(),
-        DATA_INICIO_INSCRICOES: el('cfgDataInicio').value.trim(),
-        DATA_FIM_INSCRICOES: el('cfgDataFim').value.trim(),
-        NOME_IGREJA: el('cfgNomeIgreja').value.trim(),
-        NOME_DEPARTAMENTO: el('cfgNomeDepartamento').value.trim(),
-        WHATSAPP_SECRETARIA: el('cfgWhatsappSecretaria').value.trim(),
-        EMAIL_INSTITUCIONAL_PUBLICO: el('cfgEmailPublico').value.trim(),
-        EMAIL_CONFIRMACAO_ACTIVO: el('cfgEmailActivo').value,
-        NOME_REMETENTE_EMAIL: el('cfgNomeRemetente').value.trim(),
-        SEND_AS_ALIAS: el('cfgSendAsAlias').value.trim(),
-        CURSOS_DISPONIVEIS: joinPipe(el('cfgCursos').value),
-        CLASSES_DISPONIVEIS: joinPipe(el('cfgClasses').value),
-        HORARIOS_DISPONIVEIS: joinPipe(el('cfgHorarios').value),
-        MENSAGEM_ENCERRAMENTO: el('cfgMensagemEncerramento').value.trim()
-      };
-
-      el('saveSettingsBtn').disabled = true;
-      window.IADEMO.AdminController.saveSettings(settingsPayload).then(function (res) {
-        el('saveSettingsBtn').disabled = false;
-        if (res && res.ok) {
-          state.rawSettings = Object.assign({}, state.rawSettings, settingsPayload);
-          showToast('Configurações guardadas e publicadas com sucesso!', false);
-        } else {
-          showToast((res && res.message) || 'Erro ao guardar configurações.', true);
-        }
-      });
-    });
-
-    // Modal do Candidato
-    el('closeModalBtn').addEventListener('click', function () {
-      el('candidateModal').classList.add('hidden');
-    });
-
-    el('saveCandidateStatusBtn').addEventListener('click', function () {
-      if (!state.selectedCandidate) return;
-      var id = state.selectedCandidate.idInscricao;
-      var newSt = el('modalStatusSelect').value;
-      var obs = el('modalObservacoes').value;
-
-      el('saveCandidateStatusBtn').disabled = true;
-      window.IADEMO.AdminController.updateRegistrationStatus(id, newSt, obs).then(function (res) {
-        el('saveCandidateStatusBtn').disabled = false;
-        if (res && res.ok) {
-          state.selectedCandidate.estadoInscricao = newSt;
-          state.selectedCandidate.observacoes = obs;
-          renderKpisAndBreakdown();
-          applyFiltersAndRenderTable();
-          el('candidateModal').classList.add('hidden');
-          showToast('Estado da inscrição ' + id + ' actualizado para ' + newSt + '.', false);
-        } else {
-          showToast((res && res.message) || 'Não foi possível actualizar o estado.', true);
-        }
-      });
-    });
-
-    el('modalDownloadPdfBtn').addEventListener('click', function () {
-      if (!state.selectedCandidate) return;
-      var customCfg = window.IADEMO.Config.cloneDefaultConfig();
-      if (state.rawSettings.NOME_IGREJA) customCfg.instituicao.nomeIgreja = state.rawSettings.NOME_IGREJA;
-      if (state.rawSettings.NOME_DEPARTAMENTO) customCfg.instituicao.departamento = state.rawSettings.NOME_DEPARTAMENTO;
-      window.IADEMO.PdfManager.downloadReceipt(state.selectedCandidate, customCfg);
-    });
-
-    el('modalResendEmailBtn').addEventListener('click', function () {
-      if (!state.selectedCandidate || !state.selectedCandidate.email) return;
-      el('modalResendEmailBtn').disabled = true;
-      window.IADEMO.AdminController.resendConfirmationEmail(state.selectedCandidate.idInscricao)
-        .then(function (res) {
-          el('modalResendEmailBtn').disabled = false;
-          if (res && res.ok) {
-            state.selectedCandidate.estadoEmail = (res.data && res.data.estadoEmail) || 'ENVIADO';
-            applyFiltersAndRenderTable();
-            showToast(res.message || 'Email reenviado com sucesso.', false);
-          } else {
-            showToast((res && res.message) || 'Falha ao reenviar email.', true);
-          }
-        });
+    el('newRegistrationBtn').addEventListener('click', function () {
+      state.lastConfirmedRegistration = null;
+      el('registrationForm').reset();
+      el('horario').value = '';
+      renderSchedules(state.config);
+      clearAllErrors();
+      el('successCard').classList.add('hidden');
+      el('registrationFormCard').classList.remove('hidden');
+      el('inscricao').scrollIntoView({ behavior: 'smooth' });
     });
   }
 
+  function renderAll() {
+    renderInstitutionalTexts(state.config);
+    renderCourses(state.config);
+    renderClasses(state.config);
+    renderSchedules(state.config);
+    renderFaq(state.config);
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
-    applyLogosAndLinks();
+    applyEmbeddedLogos();
+    updateAdminLinkForGas();
+    renderAll();
     bindEvents();
 
-    // Tentar sessão automática (proprietário Google Apps Script ou token activo em sessionStorage)
-    window.IADEMO.AdminController.checkAutoSession().then(function (res) {
-      if (res && res.ok && res.data) {
-        hydrateDashboard(res.data);
+    // Sincronizar configuração dinâmica vinda da folha CONFIGURACOES
+    window.IADEMO.RegistrationController.loadPublicConfiguration().then(function (result) {
+      if (result && result.config) {
+        state.config = result.config;
+        renderAll();
       }
     });
   });

@@ -33,7 +33,10 @@
 
 ---
 
-## 3. Próximos Passos do Administrador Humano (Acessos Externos)
-1. Fazer `git push -u origin main` para enviar o código ao repositório GitHub `Lazar-Jeremias/project-inscricoes-iademo`.
-2. Carregar `dist/gas/` em `script.google.com` na conta `lazarjeremias@gmail.com`, executar `setupProject()` uma vez e publicar como Web App (`Execute as: Me`, `Who has access: Anyone`) conforme `docs/DEPLOYMENT.md`.
-3. (Recomendado) Configurar um alias gratuito `Send mail as` no Gmail (ex.: `formacao.iademo@gmail.com`) conforme `docs/CREDENTIALS_SETUP.md` caso deseje ocultar `lazarjeremias@gmail.com` também nos cabeçalhos SMTP de email.
+## 3. Links Activos de Produção & Último Clique de Autorização OAuth
+- **Repositório GitHub (`main`):** `https://github.com/Lazar-Jeremias/project-inscricoes-iademo`
+- **Portal Público no GitHub Pages:** `https://lazar-jeremias.github.io/project-inscricoes-iademo/`
+- **Painel Admin no GitHub Pages:** `https://lazar-jeremias.github.io/project-inscricoes-iademo/admin/`
+- **Editor do Projecto Google Apps Script (já com os 14 ficheiros enviados via `clasp`):** `https://script.google.com/d/1761l5uRS5hir4SXDotQIpSV3a_AzQSHl7VbOIfKwF_iwwQzNGECShoCF/edit`
+- **Endpoint Web App (`/exec` ligado em `config/app.config.js`):** `https://script.google.com/macros/s/AKfycbwBEOxP598d60WBNfUJboOiRCeF-8ODLeXpIyAFz4NCTps2EKCW564Dt5yqB_Vipvv-zw/exec`
+- **Única acção manual restante no browser da conta proprietária:** Abrir o link do Editor acima, seleccionar `Database.gs` → função **`setupProject`** → clicar em **Executar (Run)** e **Permitir** o acesso ao Sheets/Drive/Gmail para inicializar a `BD_FORMACAO_TEOLOGICA`, gerar o `ADMIN_ACCESS_PIN` e desbloquear o endpoint `/exec`.

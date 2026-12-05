@@ -7,9 +7,9 @@
   'use strict';
 
   var DEFAULT_PUBLIC_CONFIG = {
-    // Endpoint externo opcional (usado apenas se o frontend estiver no GitHub Pages / Netlify).
-    // Em Google Apps Script usa automaticamente google.script.run; em servidor local usa /api.
-    apiEndpoint: '',
+    // Endpoint oficial do Backend Google Apps Script Web App (usado pelo GitHub Pages / Netlify).
+    // Em Google Apps Script usa automaticamente google.script.run; em localhost usa /api.
+    apiEndpoint: 'https://script.google.com/macros/s/AKfycbwBEOxP598d60WBNfUJboOiRCeF-8ODLeXpIyAFz4NCTps2EKCW564Dt5yqB_Vipvv-zw/exec',
 
     instituicao: {
       sigla: 'IADEMO',

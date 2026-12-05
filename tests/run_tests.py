@@ -261,8 +261,8 @@ def run_all_tests() -> int:
             ROOT / "controls" / "api.client.js",
             ROOT / "controls" / "registration.controller.js",
             ROOT / "controls" / "admin.controller.js",
-            ROOT / "dist" / "gas" / "Index.html",
-            ROOT / "dist" / "gas" / "Admin.html",
+            ROOT / "dist" / "gas" / "IndexView.html",
+            ROOT / "dist" / "gas" / "AdminView.html",
         ]
         leaked_files = []
         for p in public_paths:
@@ -362,8 +362,8 @@ def run_all_tests() -> int:
             "Security.gs",
             "Utils.gs",
             "LogoData.gs",
-            "Index.html",
-            "Admin.html",
+            "IndexView.html",
+            "AdminView.html",
         ]
         missing_gas = [f for f in required_gas_files if not (ROOT / "dist" / "gas" / f).exists()]
         tr.check(
