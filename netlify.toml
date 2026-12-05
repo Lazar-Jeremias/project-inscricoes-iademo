@@ -1,0 +1,14 @@
+# Configuração Oficial Netlify — URL Amigável e Limpo para a IADEMO
+# Sugestão de Site Name no Netlify: app-iademo-formacao-teologica-inscricoes
+# URL Público Resultante: https://app-iademo-formacao-teologica-inscricoes.netlify.app
+
+[build]
+  command = "python3 scripts/build_static.py"
+  publish = "_site"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"

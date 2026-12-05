@@ -8,8 +8,9 @@ __pycache__/
 .env
 .clasp.json
 
-# Base de dados local de simulação (nunca enviar dados de teste para produção)
+# Base de dados local de simulação e pasta temporária de build estático
 db/local_dev_db.json
+_site/
 
 # Ficheiros temporários de sistema
 .DS_Store
